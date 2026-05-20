@@ -1,0 +1,3738 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>স্টুডেন্ট ম্যানেজমেন্ট সিস্টেম</title>
+
+<!-- Bengali Fonts: Multiple CDN fallback — Chrome/Edge/Firefox সব এ কাজ করে -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Primary: Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<style>
+/* Local Bijoy font fallback */
+@font-face {
+  font-family: 'SutonnyMJ';
+  src: local('SutonnyMJ'), local('Sutonny MJ'), local('SUTANNYOMJ');
+}
+@font-face {
+  font-family: 'Bijoy Baijra';
+  src: local('Bijoy Baijra'), local('BijoyBaijra');
+}
+</style>
+<style>
+:root {
+  --purple: #1a7a4a; --purple-light: #d1fae5; --purple-mid: #6ee7b7;
+  --pink: #16a34a; --pink-light: #dcfce7; --pink-mid: #4ade80;
+  --teal: #15803d; --teal-light: #f0fdf4; --teal-mid: #86efac;
+  --amber: #d97706; --amber-light: #fef3c7; --amber-mid: #fbbf24;
+  --blue: #166534; --blue-light: #d1fae5; --blue-mid: #6ee7b7;
+  --green: #059669; --green-light: #d1fae5; --green-mid: #34d399;
+  --red: #dc2626; --red-light: #fee2e2;
+  --bg: #f0fdf4; --card: #ffffff;
+  --text: #052e16; --text-muted: #4b7a5a; --border: #bbf7d0;
+  --radius: 14px; --radius-sm: 8px;
+  --font-bn: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Siyam Rupali', 'Shonar Bangla', 'Vrinda', 'Lohit Bengali', Arial Unicode MS, sans-serif;
+  --font-en: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+}
+
+/* ===== CHROME BENGALI FIX ===== */
+/* Chrome needs explicit font declaration everywhere */
+body, p, span, div, td, th, li, label, button, a, h1, h2, h3, h4, h5 {
+  font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif;
+}
+input:not([type="number"]):not([type="date"]):not([type="password"]),
+select, textarea {
+  font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Chrome Unicode input fix */
+input[lang="bn"], textarea[lang="bn"] {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif !important;
+  unicode-bidi: plaintext;
+  direction: ltr;
+}
+
+
+/* ============================================================
+   CHROME BENGALI TYPING FIX — সব browser এ কাজ করবে
+   ============================================================ */
+
+/* Bengali font stack — Chrome/Edge/Firefox/Opera সব এ */
+:root {
+  --font-bn-safe: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali',
+    'Kalpurush', 'Siyam Rupali', 'Akaash', 'Shonar Bangla',
+    'Vrinda', 'Lohit Bengali', 'Mukti', 'FreeSans',
+    Arial Unicode MS, sans-serif;
+}
+
+/* Chrome এ Bengali input fix — সবচেয়ে জরুরি */
+input[lang="bn"],
+input[lang="bn"]:focus,
+textarea[lang="bn"],
+textarea[lang="bn"]:focus {
+  font-family: var(--font-bn-safe) !important;
+  /* Chrome IME composition fix */
+  -webkit-ime-mode: active;
+  ime-mode: active;
+  /* Prevent Chrome autocomplete from breaking Bengali */
+  -webkit-text-fill-color: inherit;
+  /* Unicode composition fix */
+  unicode-bidi: normal;
+  direction: ltr;
+  /* Rendering fix */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: normal;
+  -webkit-font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+}
+
+/* Chrome: prevent spellcheck red underline on Bengali */
+input[spellcheck="false"],
+textarea[spellcheck="false"] {
+  -webkit-text-decoration: none;
+}
+
+/* সব text element এ Bengali font stack */
+body, p, span, div, td, th, li, label, button, a,
+h1, h2, h3, h4, h5, h6, option, select {
+  font-family: var(--font-bn-safe);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-bn); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* Chrome Bengali rendering fix */
+@supports (font-variant-ligatures: normal) {
+  body, input, select, textarea, button, td, th, span, div, p {
+    font-variant-ligatures: normal;
+    -webkit-font-feature-settings: "liga" 1, "kern" 1;
+    font-feature-settings: "liga" 1, "kern" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+/* Force Bengali Unicode rendering in Chrome */
+:lang(bn), [lang="bn"], input[lang="bn"], textarea[lang="bn"] {
+  font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif !important;
+  unicode-bidi: plaintext;
+}
+
+/* LOGIN SCREEN */
+#login-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #052e16 0%, #166534 55%, #16a34a 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.login-box {
+  background: #fff; border-radius: 20px; padding: 40px 36px;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  animation: loginPop .35s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes loginPop { from { opacity:0; transform:scale(.88) translateY(20px); } to { opacity:1; transform:none; } }
+.login-logo { text-align:center; margin-bottom:28px; }
+.login-logo .logo-icon { font-size:48px; display:block; margin-bottom:8px; }
+.login-logo h2 { font-size:20px; font-weight:800; color: var(--text); font-family: var(--font-en); }
+.login-logo p { font-size:13px; color:var(--text-muted); margin-top:4px; }
+.login-field { margin-bottom:16px; }
+.login-field label { font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:6px; }
+.login-field input {
+  width:100%; font-size:16px; padding:13px 16px;
+  border:1.5px solid var(--border); border-radius: var(--radius-sm);
+  background:#fafafa; color:var(--text); font-family:'Baloo Da 2','Hind Siliguri',var(--font-bn);
+  transition: all .2s;
+}
+.login-field input:focus { outline:none; border-color:var(--purple); background:#fff; box-shadow:0 0 0 3px rgba(22,101,52,.12); }
+.login-btn {
+  width:100%; padding:14px; font-size:16px; font-weight:700;
+  border:none; border-radius: var(--radius-sm); cursor:pointer;
+  background: linear-gradient(135deg, #166534, #16a34a);
+  color:#fff; font-family:var(--font-bn);
+  box-shadow:0 4px 16px rgba(22,101,52,.38);
+  transition: all .2s; margin-top:6px;
+}
+.login-btn:hover { opacity:.92; transform:translateY(-1px); }
+.login-error { font-size:14px; color:#991b1b; background:#fee2e2; border:1px solid #fca5a5; border-radius:8px; padding:11px 14px; margin-bottom:14px; display:none; font-weight:600; }
+.login-footer { text-align:center; margin-top:20px; font-size:13px; color:var(--text-muted); }
+
+/* USER MANAGEMENT PANEL */
+.user-panel { padding:20px; }
+.user-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); }
+.user-row:last-child { border-bottom:none; }
+.user-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; }
+.user-info { flex:1; }
+.user-info .uname { font-weight:700; font-size:14px; }
+.user-info .urole { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.current-user-badge { font-size:11px; background:var(--green-light); color:#065f46; border:1px solid #6ee7b7; padding:3px 10px; border-radius:20px; font-weight:700; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #052e16 0%, #166534 55%, #16a34a 100%);
+  padding: 0 28px;
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 4px 20px rgba(5,46,22,0.28);
+}
+.header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 10px; overflow: hidden; }
+.header h1 { font-family: var(--font-en); font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; flex-shrink: 0; }
+.header h1 span { opacity: .8; font-size: 14px; font-weight: 600; display: block; margin-top: -2px; font-family: var(--font-bn); }
+.school-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 10px 22px; border-radius: 24px; cursor: pointer; font-size: 17px; font-weight: 700; font-family: var(--font-bn); backdrop-filter: blur(4px); transition: all .2s; flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.school-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* NAV */
+.nav-wrap { background: #fff; border-bottom: 2px solid var(--border); position: sticky; top: 60px; z-index: 40; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.nav { max-width: 1200px; margin: 0 auto; display: flex; gap: 0; padding: 0 20px; overflow-x: auto; }
+.nav button {
+  font-size: 14px; padding: 15px 20px; border: none; background: transparent;
+  color: var(--text-muted); cursor: pointer; white-space: nowrap; font-weight: 600;
+  font-family: var(--font-bn); border-bottom: 3px solid transparent; transition: all .2s;
+  position: relative;
+}
+.nav button:hover { color: var(--purple); }
+.nav button.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+/* CONTENT */
+.content { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--card); border-radius: var(--radius); padding: 18px 16px;
+  text-align: center; border: 1px solid var(--border);
+  position: relative; overflow: hidden; transition: transform .2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.stat-card:nth-child(1)::before { background: linear-gradient(90deg, #166534, #16a34a); }
+.stat-card:nth-child(2)::before { background: linear-gradient(90deg, #15803d, #22c55e); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.stat-card:nth-child(4)::before { background: linear-gradient(90deg, #4ade80, #86efac); }
+.stat-card:nth-child(5)::before { background: linear-gradient(90deg, #6ee7b7, #166534); }
+.stat-card:nth-child(6)::before { background: linear-gradient(90deg, #16a34a, #6ee7b7); }
+.stat-card:nth-child(7)::before { background: linear-gradient(90deg, #166534, #4ade80); }
+.stat-num { font-size: 32px; font-weight: 800; font-family: var(--font-en); margin-top: 4px; }
+.stat-card:nth-child(1) .stat-num { color: #166534; }
+.stat-card:nth-child(2) .stat-num { color: #15803d; }
+.stat-card:nth-child(3) .stat-num { color: #16a34a; }
+.stat-card:nth-child(4) .stat-num { color: #16a34a; }
+.stat-card:nth-child(5) .stat-num { color: #166534; }
+.stat-card:nth-child(6) .stat-num { color: #15803d; }
+.stat-card:nth-child(7) .stat-num { color: #166534; }
+.stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+/* CARDS */
+.card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 22px; margin-bottom: 16px; }
+.card-title {
+  font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 18px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title .icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.icon-purple { background: var(--purple-light); }
+.icon-teal { background: var(--teal-light); }
+.icon-pink { background: var(--pink-light); }
+
+/* FORM */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+.form-group input, .form-group select, .form-group textarea {
+  font-size: 16.5px; padding: 11px 15px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: #fafafa; color: var(--text);
+  width: 100%; transition: all .2s; font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif;
+  line-height: 2;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--purple); background: #fff; box-shadow: 0 0 0 3px rgba(22,101,52,0.12);
+}
+.form-group.full { grid-column: 1 / -1; }
+
+/* SECTION DIVIDER */
+.section-divider { font-size: 13px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 12px; padding: 7px 14px; background: var(--purple-light); border-radius: 8px; display: inline-block; }
+
+/* BUTTONS */
+.btn { font-size: 14.5px; padding: 11px 22px; border-radius: var(--radius-sm); border: none; cursor: pointer; font-weight: 700; transition: all .18s; font-family: var(--font-bn); display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; box-shadow: 0 4px 12px rgba(22,101,52,0.32); }
+.btn-primary:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(22,101,52,0.42); }
+.btn-secondary { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+.btn-secondary:hover { background: #f5f5f5; }
+.btn-green { background: linear-gradient(135deg, var(--teal), var(--green)); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+.btn-green:hover { opacity: .9; }
+.btn-danger-sm { background: var(--red-light); color: var(--red); border: 1px solid #fca5a5; padding: 6px 13px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; font-family: var(--font-bn); }
+.btn-danger-sm:hover { background: #fecaca; }
+.btn-info-sm { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; padding: 6px 13px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; font-family: var(--font-bn); }
+
+/* FILTER BAR */
+.filter-bar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filter-bar input, .filter-bar select {
+  font-size: 15.5px; padding: 10px 15px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: #fff; color: var(--text);
+  font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif; line-height: 1.9; transition: border .2s;
+}
+.filter-bar input { flex: 1; min-width: 180px; }
+.filter-bar input:focus, .filter-bar select:focus { outline: none; border-color: var(--purple); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 700px; }
+thead tr { background: linear-gradient(135deg, #166534 0%, #16a34a 100%); }
+th { color: #fff; font-size: 13px; font-weight: 700; text-align: center; padding: 14px 15px; white-space: nowrap; vertical-align: middle; }
+td { padding: 13px 15px; border-bottom: 1px solid #f3f4f6; color: var(--text); vertical-align: middle; font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Kalpurush', 'Shonar Bangla', 'Vrinda', Arial Unicode MS, sans-serif; line-height: 1.9; font-size: 14.5px; text-align: center; white-space: nowrap; }
+td:nth-child(2) { text-align: left; white-space: normal; } /* নাম column সবসময় left */
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f0fdf4; }
+tbody tr:nth-child(even) td { background: #f9fffe; }
+tbody tr:nth-child(even):hover td { background: #f0fdf4; }
+
+/* BADGES */
+.badge { font-size: 12px; padding: 5px 13px; border-radius: 20px; font-weight: 700; display: inline-block; }
+.badge-0 { background: #fff7ed; color: #9a3412; border: 1px solid #fdba74; }
+.badge-1 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-2 { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+.badge-3 { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+.badge-4 { background: #fdf2f8; color: #9d174d; border: 1px solid #f9a8d4; }
+.badge-5 { background: #f5f3ff; color: #5b21b6; border: 1px solid #c4b5fd; }
+.badge-sishu { background: #fef9c3; color: #78350f; border: 1px solid #fde68a; }
+
+/* MSG */
+.msg { padding: 13px 17px; border-radius: var(--radius-sm); font-size: 14.5px; margin-bottom: 14px; font-weight: 600; }
+.msg.success { background: var(--green-light); color: #065f46; border: 1px solid #6ee7b7; }
+.msg.error { background: var(--red-light); color: #991b1b; border: 1px solid #fca5a5; }
+
+/* RESULT TABLE INPUTS */
+.result-table input[type=number] { width: 65px; padding: 5px 8px; font-size: 13px; border: 1.5px solid var(--border); border-radius: 6px; background: #fafafa; color: var(--text); text-align: center; font-family: var(--font-en); }
+.result-table input[type=number]:focus { outline: none; border-color: var(--purple); }
+.result-table th { min-width: 85px; }
+
+/* MARKSHEET */
+.marksheet { border: 2px solid #bbf7d0; border-radius: 6px; padding: 32px; background: #fff; max-width: 760px; margin: 0 auto; }
+.marksheet-top { text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #bbf7d0; }
+.marksheet-top h2 { font-size: 22px; font-weight: 700; color: #1a1a1a; }
+.marksheet-top h3 { font-size: 16px; font-weight: 600; color: #444; margin-top: 4px; }
+.marksheet-top p { font-size: 13px; color: #666; margin-top: 6px; }
+.info-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 12px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0; }
+.info-item { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border: 1px solid #bbf7d0; border-radius: 7px; padding: 7px 13px; min-width: 110px; }
+.info-item.wide { min-width: 200px; }
+.info-label { font-size: 10px; color: #166534; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 2px; }
+.info-val { font-size: 13px; font-weight: 700; color: #0d1c45; }
+.ms-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+.ms-table th { background: linear-gradient(135deg, #d1fae5 0%, #bbf7d0 100%); color: #166534; padding: 10px 12px; font-size: 12px; font-weight: 700; }
+.ms-table th:first-child { text-align: left; }
+.ms-table td { padding: 9px 12px; border: 1px solid #ddd; }
+.ms-table td:not(:first-child) { text-align: center; }
+.ms-table tr.total-row td { font-weight: 700; background: #e8e8e8 !important; }
+.ms-table tr:nth-child(even) td { background: #fafafa; }
+.result-summary { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; padding: 14px; background: #f8f8f8; border-radius: 8px; border: 1px solid #eee; }
+.result-summary span { font-size: 13px; }
+.sign-row { display: flex; justify-content: space-between; margin-top: 40px; }
+.sign-box { text-align: center; }
+.sign-line { width: 140px; border-top: 1px solid #166534; padding-top: 6px; font-size: 11px; color: #555; margin-top: 36px; }
+
+/* RECENT CARDS */
+.recent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.recent-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; border-left: 4px solid; transition: transform .18s; }
+.recent-card:hover { transform: translateY(-2px); }
+.recent-card:nth-child(5n+1) { border-left-color: var(--purple); }
+.recent-card:nth-child(5n+2) { border-left-color: var(--teal); }
+.recent-card:nth-child(5n+3) { border-left-color: var(--teal); }
+.recent-card:nth-child(5n+4) { border-left-color: var(--blue-mid); }
+.recent-card:nth-child(5n+5) { border-left-color: var(--blue); }
+.recent-card .rc-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.recent-card .rc-info { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* EMPTY */
+.empty-state { text-align: center; padding: 40px; color: #93c5fd; font-size: 30px; }
+.empty-state p { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(15,28,74,0.52); z-index: 200; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+.modal-overlay.open { display: flex; }
+.modal-box { background: #fff; border-radius: var(--radius); padding: 28px; width: 400px; max-width: 92%; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+.modal-box h3 { font-size: 17px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+.modal-box input { width: 100%; font-size: 14px; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-bn); transition: border .2s; }
+.modal-box input:focus { outline: none; border-color: var(--purple); }
+.modal-btns { display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end; }
+
+/* PROMOTION */
+.promo-table input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--purple); }
+.promo-badge-graduate { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+/* CLASS-GENDER BREAKDOWN */
+.class-gender-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.cg-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 22px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s;
+}
+.cg-card:hover { transform: translateY(-2px); }
+.cg-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+.cg-card:nth-child(1)::before { background: linear-gradient(90deg, #166534, #16a34a); }
+.cg-card:nth-child(2)::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.cg-card:nth-child(3)::before { background: linear-gradient(90deg, #4ade80, #86efac); }
+.cg-card:nth-child(4)::before { background: linear-gradient(90deg, #6ee7b7, #166534); }
+.cg-card:nth-child(5)::before { background: linear-gradient(90deg, #15803d, #166534); }
+.cg-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+.cg-row { display: flex; justify-content: center; gap: 20px; }
+.cg-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cg-num { font-size: 36px; font-weight: 800; font-family: var(--font-en); }
+.cg-lbl { font-size: 14px; font-weight: 700; }
+.cg-boy .cg-num { color: #166534; }
+.cg-girl .cg-num { color: #15803d; }
+.cg-boy .cg-lbl { color: #16a34a; }
+.cg-girl .cg-lbl { color: #22c55e; }
+.cg-total { font-size: 14px; color: var(--text-muted); margin-top: 12px; font-weight: 700; }
+
+
+#login-user, #login-pass, #nu-user, #nu-pass, #cp-old, #cp-new, #cp-new2 {
+  font-family: var(--font-en) !important;
+  font-size: 15px !important;
+}
+#sync-code-input {
+  font-family: monospace !important;
+  ime-mode: disabled;
+}
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1.5px solid var(--border);
+  z-index: 100;
+  padding: 6px 4px env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+}
+.mobile-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.mob-nav-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 4px; border: none; background: none; cursor: pointer;
+  color: var(--text-muted); font-family: var(--font-bn);
+  min-width: 48px; min-height: 48px; justify-content: center;
+  border-radius: 10px; transition: all .2s;
+  font-size: 10px; font-weight: 600;
+}
+.mob-nav-btn .mn-icon { font-size: 20px; line-height: 1; }
+.mob-nav-btn.active { color: var(--purple); background: var(--purple-light); }
+.mob-nav-btn:active { transform: scale(.92); }
+
+/* PRINT */
+@page {
+  size: A4 portrait;
+  margin: 10mm 14mm;
+}
+@media print {
+  .header, .nav-wrap, .filter-bar, .btn, .no-print, .mobile-bottom-nav { display: none !important; }
+  body { background: #fff !important; margin: 0; padding: 0; }
+  #ipemis-print-header { display: block !important; }
+  #ipemis-chart { display: none !important; }
+  #ipemis-summary-cards { display: none !important; }
+
+  /* ── Marksheet one-page fix ── */
+  .content { padding: 0 !important; margin: 0 auto !important; max-width: 100% !important; }
+  .marksheet {
+    border: 1.5px solid #000 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 14px 18px !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .marksheet-top {
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .marksheet-top h2 { font-size: 17px !important; }
+  .marksheet-top h3 { font-size: 13px !important; margin-top: 2px !important; }
+  .marksheet-top p  { font-size: 11px !important; margin-top: 2px !important; }
+
+  .info-grid {
+    margin-bottom: 8px !important;
+    padding: 7px 10px !important;
+    gap: 5px !important;
+    background: #f0fdf4 !important;
+  }
+  .info-item {
+    padding: 4px 9px !important;
+    min-width: 90px !important;
+  }
+  .info-item.wide { min-width: 160px !important; }
+  .info-label { font-size: 9px !important; }
+  .info-val { font-size: 11.5px !important; }
+
+  .ms-table { margin: 6px 0 !important; font-size: 11.5px !important; }
+  .ms-table th { padding: 6px 8px !important; font-size: 10.5px !important; }
+  .ms-table td { padding: 5px 8px !important; }
+
+  .result-summary {
+    margin-top: 7px !important;
+    padding: 8px 10px !important;
+    gap: 12px !important;
+  }
+  .result-summary span { font-size: 11px !important; }
+
+  .sign-row { margin-top: 18px !important; }
+  .sign-line { margin-top: 22px !important; font-size: 10px !important; }
+
+  /* Hide everything except marksheet section while printing marksheet */
+  #tab-marksheet ~ *, #tab-marksheet .no-print { display: none !important; }
+}
+@media (max-width: 640px) {
+  /* === CORE LAYOUT === */
+  body { font-size: 14px; }
+  .content { padding: 12px 10px 90px; }
+
+  /* === HEADER === */
+  .header { padding: 0 12px; height: 56px; gap: 8px; }
+  .header h1 { font-size: 13px; }
+  .header h1 span { display: none; } /* hide sub-text */
+  .school-btn { font-size: 13px; padding: 7px 12px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .logout-btn, #logout-btn { font-size: 12px !important; padding: 7px 10px !important; }
+
+  /* === NAV === */
+  .nav-wrap { display: none; }
+  .mobile-bottom-nav { display: block; }
+
+  /* === CARDS === */
+  .card { padding: 16px 14px; border-radius: 12px; }
+  .card-title { font-size: 15px; }
+
+  /* === STATS GRID === */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px 10px; }
+  .stat-num { font-size: 28px; }
+  .stat-lbl { font-size: 11px; }
+
+  /* === CLASS GENDER GRID === */
+  .class-gender-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cg-card { padding: 14px 10px; }
+  .cg-title { font-size: 13px; margin-bottom: 10px; }
+  .cg-num { font-size: 26px; }
+  .cg-lbl { font-size: 12px; }
+  .cg-total { font-size: 12px; }
+
+  /* === FORMS === */
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .form-group label { font-size: 13px; }
+  .form-group input, .form-group select, .form-group textarea {
+    font-size: 14px; padding: 10px 12px;
+  }
+
+  /* === FILTER BAR === */
+  .filter-bar { flex-direction: column; gap: 8px; }
+  .filter-bar input, .filter-bar select { width: 100%; font-size: 14px; box-sizing: border-box; }
+  .filter-bar .btn { width: 100%; justify-content: center; }
+
+  /* === TABLES === */
+  .table-wrap { border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap table { font-size: 13px; min-width: 560px; }
+  th { font-size: 12px; padding: 10px 10px; }
+  td { font-size: 13px; padding: 10px 10px; }
+
+  /* === MODAL === */
+  .modal-box { padding: 18px 14px; border-radius: 16px; margin: 12px; width: calc(100% - 24px); max-height: 90vh; overflow-y: auto; }
+
+  /* === BUTTONS === */
+  .btn { font-size: 13px; padding: 9px 14px; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+  /* === DASHBOARD MINI CARDS (boy/girl/special) === */
+  #dashboard-mini-cards { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+
+  /* === RELIGION GRID === */
+  #religion-stats-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+
+  /* === SCHOOL HEADER BIG TEXT === */
+  .school-btn { font-size: 14px !important; }
+
+  /* === PROMO TABLE === */
+  .promo-table { font-size: 12px; }
+
+  /* === MARKSHEET === */
+  .marksheet { padding: 16px 12px; }
+  .info-grid { flex-direction: column; gap: 6px; }
+  .info-item { width: 100%; min-width: unset; }
+  .ms-table { font-size: 12px; }
+  .ms-table th, .ms-table td { padding: 7px 8px; }
+  .result-summary { flex-direction: column; gap: 6px; }
+  .sign-row { flex-direction: column; gap: 16px; align-items: flex-start; }
+
+  /* === IPEMIS TABLE === */
+  #bv-table { font-size: 12px; }
+  #bv-table input { width: 44px !important; font-size: 12px !important; padding: 4px 3px !important; }
+
+  /* === MOB MORE MENU === */
+  #mob-more-menu { padding: 14px 12px; }
+  #mob-more-menu .btn { font-size: 13px; padding: 10px 14px; }
+
+  /* === TOAST === */
+  #toast-container { bottom: 82px; width: 90%; }
+  .toast { font-size: 13px; padding: 12px 16px; min-width: unset; width: 100%; }
+}
+
+
+
+/* ===== TOAST NOTIFICATION ===== */
+#toast-container {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  font-family: var(--font-bn);
+  font-size: 15px;
+  font-weight: 700;
+  min-width: 240px;
+  max-width: 420px;
+  border-left: 5px solid #059669;
+  animation: toastIn .35s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: auto;
+}
+.toast.toast-success { border-left-color: #059669; }
+.toast.toast-error   { border-left-color: #dc2626; }
+.toast.toast-info    { border-left-color: #2563eb; }
+.toast-icon { font-size: 22px; flex-shrink: 0; }
+.toast-msg  { color: var(--text); line-height: 1.5; }
+.toast-close { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 18px; color: #9ca3af; padding: 0 0 0 8px; line-height: 1; }
+.toast-bar {
+  height: 3px;
+  background: #059669;
+  border-radius: 0 0 14px 14px;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  animation: toastBar 3.2s linear forwards;
+}
+.toast.toast-error .toast-bar { background: #dc2626; }
+.toast.toast-info  .toast-bar { background: #2563eb; }
+.toast.fade-out { animation: toastOut .3s ease forwards; }
+@keyframes toastIn  { from { opacity:0; transform:translateY(30px) scale(.92); } to { opacity:1; transform:none; } }
+@keyframes toastOut { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(20px) scale(.95); } }
+@keyframes toastBar { from { width:100%; } to { width:0%; } }
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="logo-icon">📚</span>
+      <h2>Student MS</h2>
+      <p>স্টুডেন্ট ম্যানেজমেন্ট সিস্টেম — লগইন করুন</p>
+    </div>
+    <div class="login-error" id="login-error">❌ ভুল ইউজারনেম বা পাসওয়ার্ড!</div>
+    <div class="login-field">
+      <label>ইউজারনেম</label>
+      <input id="login-user" type="text" placeholder="ইউজারনেম লিখুন" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-field">
+      <label>পাসওয়ার্ড</label>
+      <div style="position:relative;">
+        <input id="login-pass" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" style="width:100%;padding-right:48px;">
+        <button type="button" onclick="togglePassVis()" id="pass-eye-btn"
+          style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;cursor:pointer;font-size:16px;line-height:1;padding:5px 8px;color:#6b7280;"
+          title="পাসওয়ার্ড দেখুন">👁️</button>
+      </div>
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔐 লগইন করুন</button>
+
+    <!-- নতুন device এ user code দিয়ে load -->
+    <div style="margin-top:18px; border-top:1px solid var(--border); padding-top:16px;">
+      <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-align:center; margin-bottom:10px; text-transform:uppercase; letter-spacing:.05em;">🔑 নতুন Device? User Code দিন</div>
+      <div style="display:flex; gap:8px;">
+        <input id="user-code-input" type="text" placeholder="Admin এর দেওয়া User Code এখানে দিন"
+          style="flex:1; padding:9px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:12px; font-family:var(--font-en); background:#f8f9fa; outline:none;"
+          onfocus="this.style.borderColor='var(--purple)'" onblur="this.style.borderColor='var(--border)'">
+        <button onclick="loadUserCode()" style="padding:9px 14px; background:#166534; color:#fff; border:none; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">লোড করুন</button>
+      </div>
+      <div id="user-code-msg" style="font-size:12px; margin-top:6px; display:none;"></div>
+    </div>
+
+    <div class="login-footer">🔒 শুধুমাত্র অনুমোদিত ব্যবহারকারীর জন্য</div>
+    <div style="text-align:center; margin-top:12px;">
+      <button onclick="resetAdminPassword()" style="background:none; border:none; color:#9ca3af; font-size:12px; cursor:pointer; font-family:var(--font-bn); text-decoration:underline;">🔄 admin পাসওয়ার্ড রিসেট করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP (hidden until login) -->
+<div id="main-app" style="display:none;">
+
+<div class="header">
+  <div class="header-inner">
+    <h1>📚 Student MS <span>স্টুডেন্ট ম্যানেজমেন্ট সিস্টেম</span></h1>
+    <button class="school-btn" onclick="editSchoolName()" id="school-display">🏫 বিদ্যালয়ের নাম ✏️</button>
+    <button class="school-btn" onclick="doLogout()" style="background:rgba(220,38,38,.25);border-color:rgba(255,255,255,.3);">🚪 লগআউট</button>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="active" onclick="showTab('dashboard',this)">🏠 ড্যাশবোর্ড</button>
+    <button onclick="showTab('add',this)">➕ নতুন ভর্তি</button>
+    <button onclick="showTab('students',this)">👥 শিক্ষার্থী তালিকা</button>
+    <button onclick="showTab('results',this)">📝 পরীক্ষার রেজাল্ট</button>
+    <button onclick="showTab('marksheet',this)">📄 মার্কশিট</button>
+    <button onclick="showTab('promotion',this)">🎓 ক্লাস প্রমোশন</button>
+    <button onclick="showTab('ipemis',this)">📊 IPEMIS সংখ্যা</button>
+    <button onclick="showTab('dropout',this)">🚶 ঝরে পড়া শিক্ষার্থী</button>
+    <button onclick="showTab('repeater',this)">🔁 রিপিটার তালিকা</button>
+    <button onclick="showTab('users',this)">👤 ব্যবহারকারী</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- DASHBOARD -->
+  <div class="section active" id="tab-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="stat-total">০</div><div class="stat-lbl">মোট শিক্ষার্থী</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-csishu">০</div><div class="stat-lbl">শিশু শ্রেণি (৪+)</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c0">০</div><div class="stat-lbl">প্রাক-প্রাথমিক</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c1">০</div><div class="stat-lbl">প্রথম শ্রেণি</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c2">০</div><div class="stat-lbl">দ্বিতীয় শ্রেণি</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c3">০</div><div class="stat-lbl">তৃতীয় শ্রেণি</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c4">০</div><div class="stat-lbl">চতুর্থ শ্রেণি</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-c5">০</div><div class="stat-lbl">পঞ্চম শ্রেণি</div></div>
+    </div>
+
+    <!-- ছেলে / মেয়ে আলাদা -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
+      <div style="background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:var(--radius); padding:20px 22px; display:flex; align-items:center; gap:18px; transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:44px; line-height:1;">👦</div>
+        <div>
+          <div style="font-size:36px; font-weight:800; font-family:var(--font-en); color:#166534;" id="stat-boy">০</div>
+          <div style="font-size:13px; color:#16a34a; font-weight:700; margin-top:2px;">মোট ছাত্র (ছেলে)</div>
+        </div>
+      </div>
+      <div style="background:#dcfce7; border:1.5px solid #86efac; border-radius:var(--radius); padding:20px 22px; display:flex; align-items:center; gap:18px; transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:44px; line-height:1;">👧</div>
+        <div>
+          <div style="font-size:36px; font-weight:800; font-family:var(--font-en); color:#15803d;" id="stat-girl">০</div>
+          <div style="font-size:13px; color:#16a34a; font-weight:700; margin-top:2px;">মোট ছাত্রী (মেয়ে)</div>
+        </div>
+      </div>
+    </div><!-- end boy/girl grid -->
+
+    <!-- বিশেষ চাহিদা সম্পন্ন শিশু -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:16px;">
+      <div style="background:#fef3c7;border:1.5px solid #fcd34d;border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;gap:18px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:44px;line-height:1;">♿</div>
+        <div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--font-en);color:#92400e;" id="stat-special">০</div>
+          <div style="font-size:13px;color:#d97706;font-weight:700;margin-top:2px;">মোট বিশেষ চাহিদা সম্পন্ন</div>
+        </div>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;gap:18px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:44px;line-height:1;">👦♿</div>
+        <div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--font-en);color:#166534;" id="stat-special-boy">০</div>
+          <div style="font-size:13px;color:#16a34a;font-weight:700;margin-top:2px;">বিশেষ চাহিদা সম্পন্ন ছাত্র</div>
+        </div>
+      </div>
+      <div style="background:#dcfce7;border:1.5px solid #86efac;border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;gap:18px;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:44px;line-height:1;">👧♿</div>
+        <div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--font-en);color:#15803d;" id="stat-special-girl">০</div>
+          <div style="font-size:13px;color:#16a34a;font-weight:700;margin-top:2px;">বিশেষ চাহিদা সম্পন্ন ছাত্রী</div>
+        </div>
+      </div>
+    </div><!-- end special needs grid -->
+
+    <!-- ধর্মভিত্তিক সংখ্যা -->
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px;" id="religion-stats-grid">
+      <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:var(--radius);padding:16px 10px;text-align:center;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:22px;">☪️</div>
+        <div style="font-size:28px;font-weight:800;color:#166534;font-family:var(--font-en);" id="stat-islam">০</div>
+        <div style="font-size:11px;color:#16a34a;font-weight:700;margin-top:2px;">ইসলাম</div>
+      </div>
+      <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:var(--radius);padding:16px 10px;text-align:center;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:22px;">🕉️</div>
+        <div style="font-size:28px;font-weight:800;color:#c2410c;font-family:var(--font-en);" id="stat-hindu">০</div>
+        <div style="font-size:11px;color:#ea580c;font-weight:700;margin-top:2px;">হিন্দু</div>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:var(--radius);padding:16px 10px;text-align:center;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:22px;">✝️</div>
+        <div style="font-size:28px;font-weight:800;color:#166534;font-family:var(--font-en);" id="stat-christian">০</div>
+        <div style="font-size:11px;color:#16a34a;font-weight:700;margin-top:2px;">খ্রিষ্টান</div>
+      </div>
+      <div style="background:#fefce8;border:1.5px solid #fde047;border-radius:var(--radius);padding:16px 10px;text-align:center;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:22px;">☸️</div>
+        <div style="font-size:28px;font-weight:800;color:#854d0e;font-family:var(--font-en);" id="stat-buddhist">০</div>
+        <div style="font-size:11px;color:#ca8a04;font-weight:700;margin-top:2px;">বৌদ্ধ</div>
+      </div>
+      <div style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:var(--radius);padding:16px 10px;text-align:center;transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:22px;">🔹</div>
+        <div style="font-size:28px;font-weight:800;color:#6d28d9;font-family:var(--font-en);" id="stat-other">০</div>
+        <div style="font-size:11px;color:#7c3aed;font-weight:700;margin-top:2px;">অন্যান্য</div>
+      </div>
+    </div>
+
+    <!-- ক্লাসভিত্তিক ধর্মভিত্তিক breakdown -->
+    <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">🕌 ক্লাসভিত্তিক ধর্মীয় বিন্যাস</div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px;">
+      <div class="table-wrap">
+        <table style="min-width:600px;">
+          <thead><tr style="background:linear-gradient(135deg,var(--purple),var(--pink));">
+            <th>ক্লাস</th><th style="text-align:center;">☪️ ইসলাম</th><th style="text-align:center;">🕉️ হিন্দু</th><th style="text-align:center;">✝️ খ্রিষ্টান</th><th style="text-align:center;">☸️ বৌদ্ধ</th><th style="text-align:center;">🔹 অন্যান্য</th><th style="text-align:center;">মোট</th>
+          </tr></thead>
+          <tbody id="religion-class-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ক্লাসওয়াইজ ছাত্র/ছাত্রী -->
+    <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;">📊 ক্লাসভিত্তিক ছাত্র-ছাত্রী সংখ্যা</div>
+    <div class="class-gender-grid" id="class-gender-grid"></div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon icon-purple">🕒</span> সাম্প্রতিক ভর্তি (সর্বশেষ ৫ জন)</div>
+      <div id="recent-list">
+        <div class="empty-state">🎒<p>এখনো কোনো শিক্ষার্থী যোগ করা হয়নি</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD STUDENT -->
+  <div class="section" id="tab-add">
+    <div class="card">
+      <div class="card-title"><span class="icon icon-purple">✍️</span> নতুন শিক্ষার্থী ভর্তি ফর্ম</div>
+      <div id="add-msg"></div>
+
+      <div class="section-divider">ব্যক্তিগত তথ্য</div>
+      <div class="form-grid">
+        <div class="form-group"><label>শিক্ষার্থীর নাম *</label><input id="f-name" lang="bn" placeholder="পূর্ণ নাম লিখুন" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+        <div class="form-group"><label>ক্লাস *</label>
+          <select id="f-class"><option value="">— বেছে নিন —</option><option value="sishu">শিশু শ্রেণি (৪+)</option><option value="0">প্রাক-প্রাথমিক</option><option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option><option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option></select></div>
+        <div class="form-group"><label>শাখা</label>
+          <input id="f-branch" lang="bn" placeholder="যেমন: ক, খ, A, B..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+        <div class="form-group"><label>রোল নম্বর *</label><input id="f-roll" lang="bn" placeholder="যেমন: 01"></div>
+        <div class="form-group"><label>লিঙ্গ</label>
+          <select id="f-gender"><option value="">— বেছে নিন —</option><option>ছেলে</option><option>মেয়ে</option></select></div>
+        <div class="form-group"><label>ধর্ম</label>
+          <select id="f-religion"><option value="">— বেছে নিন —</option><option>ইসলাম</option><option>হিন্দু</option><option>খ্রিষ্টান</option><option>বৌদ্ধ</option><option>অন্যান্য</option></select></div>
+        <div class="form-group"><label>জন্ম তারিখ</label><input id="f-dob" type="date"></div>
+        <div class="form-group"><label>নিবন্ধন নম্বর</label><input id="f-reg" lang="bn" placeholder="জন্ম নিবন্ধন / রেজিস্ট্রেশন নম্বর" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+        <div class="form-group full" style="background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;padding:12px 16px;"><label style="color:#92400e;">♿ বিশেষ চাহিদা সম্পন্ন শিশু?</label><select id="f-special" style="margin-top:4px;"><option value="">না (সাধারণ শিক্ষার্থী)</option><option value="হ্যাঁ">হ্যাঁ — বিশেষ চাহিদা সম্পন্ন</option></select></div>
+      </div>
+
+      <div class="section-divider" style="margin-top:20px;">অভিভাবকের তথ্য</div>
+      <div class="form-grid">
+        <div class="form-group"><label>পিতার নাম</label><input id="f-father" lang="bn" placeholder="পিতার পূর্ণ নাম" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+        <div class="form-group"><label>পিতার NID নম্বর</label><input id="f-father-nid" placeholder="পিতার জাতীয় পরিচয়পত্র নম্বর" inputmode="numeric"></div>
+        <div class="form-group"><label>মাতার নাম</label><input id="f-mother" lang="bn" placeholder="মাতার পূর্ণ নাম" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+        <div class="form-group"><label>মাতার NID নম্বর</label><input id="f-mother-nid" placeholder="মাতার জাতীয় পরিচয়পত্র নম্বর" inputmode="numeric"></div>
+        <div class="form-group"><label>অভিভাবকের মোবাইল</label><input id="f-phone" placeholder="01XXXXXXXXX"></div>
+        <div class="form-group"><label>ভর্তির বছর</label><input id="f-year" placeholder="যেমন: 2025"></div>
+        <div class="form-group full"><label>যোগাযোগের ঠিকানা</label><input id="f-address" lang="bn" placeholder="গ্রাম / মহল্লা, উপজেলা, জেলা" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      </div>
+
+      <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="addStudent()">✅ ভর্তি করুন</button>
+        <button class="btn btn-secondary" onclick="clearForm()">🗑️ ফর্ম মুছুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT LIST -->
+  <div class="section" id="tab-students">
+    <div class="filter-bar no-print">
+      <input id="search" placeholder="🔍 নাম বা রোল দিয়ে খুঁজুন..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" oninput="renderStudents()">
+      <select id="filter-class" onchange="renderStudents()">
+        <option value="">সব ক্লাস</option>
+        <option value="sishu">শিশু শ্রেণি (৪+)</option>
+        <option value="0">প্রাক-প্রাথমিক</option>
+        <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option>
+        <option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option>
+      </select>
+      <button class="btn btn-green" onclick="downloadStudentsCSV()">⬇️ Excel ডাউনলোড</button>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>রোল</th><th style="text-align:left;">নাম</th><th>ক্লাস</th><th>শাখা</th><th>লিঙ্গ</th><th>ধর্ম</th><th>♿ বিশেষ চাহিদা</th>
+            <th>জন্ম নিবন্ধন</th><th>পিতার নাম</th><th>পিতার NID</th><th>মাতার নাম</th><th>মাতার NID</th><th>মোবাইল</th><th>অ্যাকশন</th>
+          </tr></thead>
+          <tbody id="student-list"><tr><td colspan="13"><div class="empty-state">🎒<p>কোনো শিক্ষার্থী নেই</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="section" id="tab-results">
+    <div class="card">
+      <div class="card-title"><span class="icon icon-teal">📝</span> পরীক্ষার নম্বর ইনপুট করুন</div>
+      <div class="filter-bar no-print">
+        <select id="res-class" onchange="loadResultStudents()">
+          <option value="">— শ্রেণি বেছে নিন —</option>
+          <option value="sishu">শিশু শ্রেণি (৪+)</option>
+          <option value="0">প্রাক-প্রাথমিক</option>
+          <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option>
+          <option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option>
+        </select>
+        <select id="res-exam">
+          <option>প্রথম সাময়িক</option><option>দ্বিতীয় সাময়িক</option><option>বার্ষিক পরীক্ষা</option>
+        </select>
+        <input id="res-year" placeholder="বছর (যেমন: 2025)" style="width:160px;">
+      </div>
+      <div id="result-msg"></div>
+      <div id="result-area"><p style="color:#c4b5fd; font-size:14px; padding:24px 0; text-align:center;">⬆️ প্রথমে শ্রেণি বেছে নিন</p></div>
+      <div id="save-result-btn" style="display:none; margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+        <button class="btn btn-primary" onclick="saveResults()">💾 রেজাল্ট সেভ করুন</button>
+        <button class="btn btn-green" onclick="downloadResultCSV()">⬇️ রেজাল্ট শিট ডাউনলোড</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKSHEET -->
+  <div class="section" id="tab-marksheet">
+    <div class="card no-print">
+      <div class="card-title"><span class="icon icon-pink">📄</span> মার্কশিট তৈরি করুন</div>
+      <div class="filter-bar">
+        <select id="ms-class" onchange="loadMarksheetStudents()">
+          <option value="">— শ্রেণি —</option>
+          <option value="sishu">শিশু শ্রেণি (৪+)</option>
+          <option value="0">প্রাক-প্রাথমিক</option>
+          <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option>
+          <option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option>
+        </select>
+        <select id="ms-exam">
+          <option>প্রথম সাময়িক</option><option>দ্বিতীয় সাময়িক</option><option>বার্ষিক পরীক্ষা</option>
+        </select>
+        <input id="ms-year" placeholder="বছর (যেমন: 2025)" style="width:160px;">
+        <select id="ms-student"><option value="">— শিক্ষার্থী —</option></select>
+        <button class="btn btn-primary" onclick="generateMarksheet()">মার্কশিট দেখুন</button>
+      </div>
+    </div>
+    <div id="marksheet-area"></div>
+    <div id="print-btn-area" style="display:none; margin-top:14px; text-align:center;" class="no-print">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ প্রিন্ট / PDF সেভ করুন</button>
+    </div>
+  </div>
+
+
+  <!-- CLASS PROMOTION -->
+  <div class="section" id="tab-promotion">
+    <div class="card">
+      <div class="card-title"><span class="icon icon-purple">🎓</span> বার্ষিক ক্লাস প্রমোশন</div>
+      <div id="promo-msg"></div>
+      <div class="filter-bar" style="margin-bottom:20px;">
+        <select id="promo-class" onchange="loadPromoStudents()">
+          <option value="">— শ্রেণি বেছে নিন —</option>
+          <option value="sishu">শিশু শ্রেণি (৪+)</option>
+          <option value="0">প্রাক-প্রাথমিক</option>
+          <option value="1">প্রথম শ্রেণি</option>
+          <option value="2">দ্বিতীয় শ্রেণি</option>
+          <option value="3">তৃতীয় শ্রেণি</option>
+          <option value="4">চতুর্থ শ্রেণি</option>
+          <option value="5">পঞ্চম শ্রেণি</option>
+        </select>
+        <input id="promo-year" placeholder="শিক্ষাবর্ষ (যেমন: 2025)" style="width:200px;">
+        <button class="btn btn-secondary" onclick="loadPromoStudents()">🔍 শিক্ষার্থী দেখুন</button>
+      </div>
+      <div id="promo-area"><p style="color:#c4b5fd;font-size:14px;padding:24px 0;text-align:center;">⬆️ প্রথমে শ্রেণি বেছে নিন</p></div>
+      <div id="promo-action-btns" style="display:none; margin-top:16px; gap:10px; flex-wrap:wrap;" class="no-print">
+        <button class="btn btn-primary" onclick="promoteSelected()">✅ বাছাইকৃতদের প্রমোট করুন</button>
+        <button class="btn btn-green" onclick="selectAllPromo(true)">☑️ সবাই বাছাই করুন</button>
+        <button class="btn btn-secondary" onclick="selectAllPromo(false)">☐ সবার বাছাই বাতিল</button>
+      </div>
+    </div>
+
+    <!-- Promotion History -->
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title"><span class="icon icon-teal">📜</span> প্রমোশন ইতিহাস</div>
+      <div id="promo-history-area">
+        <p style="color:#c4b5fd;font-size:14px;padding:16px 0;text-align:center;">কোনো প্রমোশন ইতিহাস নেই</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IPEMIS সংখ্যা -->
+  <div class="section" id="tab-ipemis">
+    <div style="max-width:1000px; margin:0 auto;">
+
+      <!-- Header -->
+      <div style="background:linear-gradient(135deg,#166534,#16a34a); border-radius:14px; padding:22px 28px; margin-bottom:20px; color:#fff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="font-size:20px; font-weight:800; letter-spacing:.02em;">📊 IPEMIS শিক্ষার্থী সংখ্যা</div>
+          <div style="font-size:13px; opacity:.85; margin-top:4px;">Integrated Primary Education Management Information System</div>
+        </div>
+      </div>
+
+      <!-- Sub-tabs removed: শুধু বিদ্যালয়ভিত্তিক তথ্য -->
+
+      <!-- ===== বিদ্যালয় ছাত্র/ছাত্রীদের তথ্য (সরাসরি) ===== -->
+      <div id="ipemis-panel-2">
+
+        <!-- Year & Action bar -->
+        <div style="background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:14px 18px; margin-bottom:18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:700; font-size:14px; color:var(--text);">📅 শিক্ষাবর্ষ:</label>
+            <select id="bv-year" onchange="renderBidyaloy()" style="padding:6px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:14px; font-family:var(--font-bn); background:#f8f9fa; font-weight:600;"></select>
+          </div>
+          <div style="flex:1; font-size:13px; color:var(--text-muted);">
+            বিদ্যালয়: <b id="bv-school-name" style="color:var(--text);">—</b>
+          </div>
+          <button class="btn btn-secondary" style="font-size:13px; padding:6px 14px;" onclick="bvLoadFromStudents()">🔄 তালিকা থেকে আনো</button>
+          <button class="btn" style="background:#166534; color:#fff; border:none; font-weight:700; font-size:13px; padding:6px 14px;" onclick="printBidyaloy()">🖨️ প্রিন্ট</button>
+        </div>
+
+        <div style="background:#fef9c3; border:1.5px solid #fde047; border-radius:10px; padding:11px 16px; margin-bottom:18px; font-size:13px; color:#713f12; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:18px;">✏️</span>
+          <span>প্রতিটি ঘরে সরাসরি সংখ্যা লিখুন। <b>মোট</b> ও <b>সর্বমোট</b> স্বয়ংক্রিয়ভাবে হিসাব হবে। "তালিকা থেকে আনো" বাটনে ছাত্র/ছাত্রী তালিকা থেকে সংখ্যা আসবে।</span>
+        </div>
+
+        <!-- Main Bidyaloy Table -->
+        <div id="bv-print-area" style="background:#fff; border:1.5px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:20px;">
+          <!-- Print header (hidden on screen) -->
+          <div id="bv-print-header" style="display:none; padding:16px 22px; border-bottom:2px solid #222; text-align:center;">
+            <div style="font-size:18px; font-weight:800; color:#166534;">বিদ্যালয় ছাত্র/ছাত্রীদের তথ্য</div>
+            <div style="font-size:14px; font-weight:700; margin-top:3px;" id="bvh-school"></div>
+            <div style="font-size:13px; color:#555; margin-top:2px;" id="bvh-year"></div>
+          </div>
+
+          <div style="padding:13px 18px; background:#f0fdf4; border-bottom:1.5px solid #bbf7d0;">
+            <span style="font-size:15px; font-weight:800; color:#166534;">🏫 বিদ্যালয় ছাত্র/ছাত্রীদের তথ্য — <span id="bv-title-year"></span></span>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table id="bv-table" style="width:100%; border-collapse:collapse; font-size:13.5px; min-width:780px;">
+              <thead>
+                <tr style="background:#166534; color:#fff; text-align:center;">
+                  <th rowspan="2" style="padding:10px 12px; text-align:left; min-width:90px; border:1px solid rgba(255,255,255,0.3);">শ্রেণি</th>
+                  <th colspan="5" style="padding:10px 12px; border:1px solid rgba(255,255,255,0.3);">ভর্তিকৃত ছাত্র/ছাত্রী</th>
+                  <th colspan="3" style="padding:10px 12px; border:1px solid rgba(255,255,255,0.3);">বিশেষ চাহিদা<br>সম্পন্ন শিশু</th>
+                </tr>
+                <tr style="background:#15803d; color:#fff; text-align:center;">
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:64px;">বালক</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:64px;">বালিকা</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:60px; background:rgba(0,0,0,0.15);">মোট</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:70px;">মুসলিম</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:60px;">হিন্দু</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:58px;">বালক</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:58px;">বালিকা</th>
+                  <th style="padding:9px 10px; border:1px solid rgba(255,255,255,0.3); min-width:54px; background:rgba(0,0,0,0.15);">মোট</th>
+                </tr>
+              </thead>
+              <tbody id="bv-tbody"></tbody>
+              <tfoot id="bv-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- end panel-2 -->
+    </div>
+  </div>
+
+  <!-- ঝরে পড়া শিক্ষার্থী -->
+  <div class="section" id="tab-dropout">
+    <div style="background:linear-gradient(135deg,#166534,#16a34a); border-radius:14px; padding:20px 26px; margin-bottom:20px; color:#fff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div style="font-size:20px; font-weight:800;">🚶 ঝরে পড়া শিক্ষার্থী</div>
+        <div style="font-size:13px; opacity:.85; margin-top:4px;">বিদ্যালয় ছাড়া শিক্ষার্থীদের তালিকা ও ব্যবস্থাপনা</div>
+      </div>
+      <div id="dropout-total-badge" style="background:rgba(255,255,255,0.2); border:1.5px solid rgba(255,255,255,0.4); border-radius:10px; padding:10px 18px; text-align:center;">
+        <div style="font-size:24px; font-weight:800;" id="dropout-count">০</div>
+        <div style="font-size:12px; opacity:.85;">মোট ঝরে পড়া</div>
+      </div>
+    </div>
+
+    <!-- Filter & Checkbox bar -->
+    <div class="card" style="margin-bottom:16px; padding:16px 18px;">
+      <div style="font-size:13px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px;">🔍 ফিল্টার করুন</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+        <input id="dropout-search-roll" type="text" placeholder="রোল নম্বর দিয়ে খুঁজুন"
+          oninput="renderDropouts()"
+          style="font-size:14.5px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; background:#fff; font-family:var(--font-bn); width:200px; outline:none;"
+          onfocus="this.style.borderColor='var(--purple)'" onblur="this.style.borderColor='var(--border)'">
+        <select id="dropout-filter-class" onchange="renderDropouts()"
+          style="font-size:14.5px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; background:#fff; font-family:var(--font-bn); outline:none;">
+          <option value="">সব ক্লাস</option>
+          <option value="sishu">শিশু শ্রেণি (৪+)</option>
+          <option value="0">প্রাক-প্রাথমিক</option>
+          <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option>
+          <option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option>
+        </select>
+        <input id="dropout-filter-branch" type="text" placeholder="শাখা (যেমন: ক, খ)"
+          oninput="renderDropouts()"
+          style="font-size:14.5px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; background:#fff; font-family:var(--font-bn); width:180px; outline:none;"
+          onfocus="this.style.borderColor='var(--purple)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <!-- Destination checkbox filters -->
+      <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">গন্তব্য অনুযায়ী দেখুন:</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 14px; background:#e8f5e9; border:1.5px solid #43a047; border-radius:10px; font-weight:700; font-size:13px; color:#1b5e20; user-select:none;">
+          <input type="checkbox" id="chk-govt-primary" checked onchange="renderDropouts()" style="width:18px; height:18px; cursor:pointer; accent-color:#43a047;">
+          🏛️ সরকারি প্রাথমিক বিদ্যালয়
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 14px; background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:10px; font-weight:700; font-size:13px; color:#0d47a1; user-select:none;">
+          <input type="checkbox" id="chk-kindergarten" checked onchange="renderDropouts()" style="width:18px; height:18px; cursor:pointer; accent-color:#1e88e5;">
+          🌸 কিন্ডার গার্ডেন
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 14px; background:#fff3e0; border:1.5px solid #fb8c00; border-radius:10px; font-weight:700; font-size:13px; color:#e65100; user-select:none;">
+          <input type="checkbox" id="chk-madrasha" checked onchange="renderDropouts()" style="width:18px; height:18px; cursor:pointer; accent-color:#fb8c00;">
+          🕌 মাদ্রাসা
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 14px; background:#f3e5f5; border:1.5px solid #8e24aa; border-radius:10px; font-weight:700; font-size:13px; color:#4a148c; user-select:none;">
+          <input type="checkbox" id="chk-moved-village" checked onchange="renderDropouts()" style="width:18px; height:18px; cursor:pointer; accent-color:#8e24aa;">
+          🏡 গ্রামের বাড়ি চলে গেছে
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 14px; background:#fce4ec; border:1.5px solid #e91e63; border-radius:10px; font-weight:700; font-size:13px; color:#880e4f; user-select:none;">
+          <input type="checkbox" id="chk-not-studying" checked onchange="renderDropouts()" style="width:18px; height:18px; cursor:pointer; accent-color:#e91e63;">
+          📚 পড়াশোনা করে না
+        </label>
+      </div>
+    </div>
+
+    <!-- Dropout list table -->
+    <div class="card" style="padding:0; overflow:hidden;">
+      <div style="padding:13px 18px; background:#fdf2f8; border-bottom:1.5px solid #f9a8d4; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:15px; font-weight:700; color:#9d174d;">📋 ঝরে পড়া শিক্ষার্থীর তালিকা</span>
+        <button class="btn" style="background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;font-size:13px;padding:7px 16px;" onclick="openMarkDropoutModal()">➕ নতুন ঝরে পড়া যোগ করুন</button>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:700px;">
+          <thead><tr style="background:linear-gradient(135deg,var(--purple),var(--pink));">
+            <th>রোল</th><th style="text-align:left;">নাম</th><th>ক্লাস</th><th>শাখা</th><th>লিঙ্গ</th>
+            <th>ছাড়ার তারিখ</th><th>গন্তব্য</th><th>🏠 Home Visit</th><th>অ্যাকশন</th>
+          </tr></thead>
+          <tbody id="dropout-list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- রিপিটার তালিকা -->
+  <div class="section" id="tab-repeater">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div class="card-title" style="margin-bottom:0;"><span class="icon" style="background:#fee2e2;color:#dc2626;">🔁</span> রিপিটার শিক্ষার্থীর তালিকা</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <select id="rep-filter-class" onchange="renderRepeaterList()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--font-bn);font-size:13px;">
+            <option value="">— সব শ্রেণি —</option>
+            <option value="sishu">শিশু শ্রেণি (৪+)</option>
+            <option value="0">প্রাক-প্রাথমিক</option>
+            <option value="1">প্রথম শ্রেণি</option>
+            <option value="2">দ্বিতীয় শ্রেণি</option>
+            <option value="3">তৃতীয় শ্রেণি</option>
+            <option value="4">চতুর্থ শ্রেণি</option>
+            <option value="5">পঞ্চম শ্রেণি</option>
+          </select>
+          <button class="btn btn-secondary" onclick="renderRepeaterList()">🔍 দেখুন</button>
+        </div>
+      </div>
+      <div id="rep-summary" style="background:#fff5f5;border:1.5px solid #fecaca;border-radius:10px;padding:12px 18px;margin-bottom:16px;font-size:13px;font-weight:700;color:#dc2626;display:none;"></div>
+      <div id="rep-list-area">
+        <div class="empty-state" style="padding:40px 0;">🔁<p>শ্রেণি বেছে নিন অথবা সব রিপিটার দেখতে উপরে 'দেখুন' চাপুন</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER MANAGEMENT -->
+  <div class="section" id="tab-users">
+    <div class="card">
+      <div class="card-title"><span class="icon icon-purple">👤</span> ব্যবহারকারী ব্যবস্থাপনা</div>
+      <div id="users-msg"></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">নতুন ব্যবহারকারী যোগ করুন বা বিদ্যমান ব্যবহারকারীদের পরিচালনা করুন।</p>
+
+      <div style="background:var(--purple-light);border-radius:10px;padding:16px 18px;margin-bottom:20px;">
+        <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">➕ নতুন ব্যবহারকারী যোগ করুন</div>
+        <div class="form-grid" style="gap:12px;">
+          <div class="form-group"><label>ইউজারনেম *</label><input id="nu-user" placeholder="ইউজারনেম (ইংরেজিতে)" autocomplete="off"></div>
+          <div class="form-group"><label>পাসওয়ার্ড *</label>
+            <div style="position:relative;">
+              <input id="nu-pass" type="password" placeholder="পাসওয়ার্ড" autocomplete="new-password" style="padding-right:46px;width:100%;">
+              <button type="button" onclick="toggleNuPassVis()" id="nu-pass-eye" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;line-height:1;padding:4px;" title="পাসওয়ার্ড দেখুন">👁️</button>
+            </div>
+          </div>
+          <div class="form-group"><label>পূর্ণ নাম</label><input id="nu-name" placeholder="যেমন: আব্দুর রহিম" autocomplete="off"></div>
+          <div class="form-group"><label>ভূমিকা</label>
+            <select id="nu-role"><option value="admin">অ্যাডমিন (সব অ্যাক্সেস)</option><option value="teacher">শিক্ষক (দেখা ও রেজাল্ট ইনপুট)</option><option value="viewer">দর্শক (শুধু দেখা)</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="addUser()">✅ ব্যবহারকারী যোগ করুন</button>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em;">📋 ব্যবহারকারীর তালিকা</div>
+      <div id="user-list-area"></div>
+
+      <!-- User Code Export -->
+      <div style="margin-top:24px; background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:16px 18px;">
+        <div style="font-size:13px; font-weight:700; color:#166534; margin-bottom:8px;">🔑 অন্য Device এর জন্য User Code</div>
+        <p style="font-size:12px; color:#15803d; margin-bottom:12px;">এই code টা copy করে অন্য device এর login page এ দিলে সেই device এও সব users কাজ করবে।</p>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="export-user-code" readonly
+            style="flex:1; padding:9px 12px; border:1.5px solid #86efac; border-radius:8px; font-size:11px; font-family:var(--font-en); background:#fff; color:#166534; cursor:pointer;"
+            onclick="this.select()" placeholder="নিচের বাটনে click করুন...">
+          <button onclick="generateUserCode()" style="padding:9px 14px; background:#16a34a; color:#fff; border:none; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">⚙️ Code তৈরি করুন</button>
+          <button onclick="copyUserCode()" style="padding:9px 14px; background:#15803d; color:#fff; border:none; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">📋 Copy</button>
+        </div>
+        <div id="export-code-msg" style="font-size:12px; margin-top:6px; display:none;"></div>
+      </div>
+    </div>
+
+        <!-- GOOGLE SHEET SYNC CARD -->
+    <div class="card" style="margin-top:16px; border:2px solid #d1fae5;">
+      <div class="card-title"><span class="icon icon-teal">🔗</span> Google Sheet সংযোগ</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+        Google Apps Script URL বসাও — সব device এ data sync হবে।<br>
+        <span style="color:var(--purple);font-weight:700;">একবার URL দিলেই সবসময় connected থাকবে।</span>
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <input id="gas-url-input" placeholder="https://script.google.com/macros/s/..."
+          style="flex:1;min-width:240px;font-size:13px;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:monospace;">
+        <button class="btn btn-primary" onclick="saveGasUrl()">🔗 সংযুক্ত করুন</button>
+      </div>
+      <div id="sync-msg" style="margin-top:10px;font-size:13px;font-weight:600;"></div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text-muted);">
+        অবস্থা: <span id="my-sync-code" style="font-weight:700;color:var(--purple);">লোড হচ্ছে...</span>
+      </div>
+    </div>
+
+
+    
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title"><span class="icon icon-teal">🔑</span> পাসওয়ার্ড পরিবর্তন করুন</div>
+      <div class="form-grid" style="max-width:480px;gap:12px;">
+        <div class="form-group full"><label>বর্তমান পাসওয়ার্ড</label><input id="cp-old" type="password" placeholder="বর্তমান পাসওয়ার্ড" autocomplete="current-password"></div>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড</label><input id="cp-new" type="password" placeholder="নতুন পাসওয়ার্ড" autocomplete="new-password"></div>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড (আবার)</label><input id="cp-new2" type="password" placeholder="আবার লিখুন" autocomplete="new-password"></div>
+      </div>
+      <button class="btn btn-green" style="margin-top:14px;" onclick="changePassword()">🔒 পাসওয়ার্ড পরিবর্তন করুন</button>
+      <div id="cp-msg" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+</div><!-- end content -->
+<!-- DROPOUT MODAL -->
+<div class="modal-overlay" id="dropout-modal" onclick="if(event.target===this)closeDropoutModal()">
+  <div class="modal-box" style="max-width:520px;width:95%;">
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800;color:#7c3aed;">🚶 ঝরে পড়া শিক্ষার্থী চিহ্নিত করুন</h3>
+    <div class="form-grid" style="gap:12px; margin-bottom:14px;">
+      <div class="form-group full"><label>শ্রেণি বেছে নিন *</label>
+        <select id="dm-class" onchange="loadDropoutStudentList()" style="font-size:15px;">
+          <option value="">— শ্রেণি —</option>
+          <option value="sishu">শিশু শ্রেণি (৪+)</option>
+          <option value="0">প্রাক-প্রাথমিক</option>
+          <option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option>
+          <option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option>
+        </select>
+      </div>
+      <div class="form-group full"><label>শিক্ষার্থী বেছে নিন *</label>
+        <select id="dm-student" onchange="fillStudentInfo()" style="font-size:15px;">
+          <option value="">— আগে শ্রেণি বেছে নিন —</option>
+        </select>
+      </div>
+      <!-- Auto-fill info boxes -->
+      <div class="form-group"><label>শাখা</label>
+        <input id="dm-info-branch" readonly placeholder="—" style="font-size:15px; background:#f5f3ff; color:#6d28d9; font-weight:700; border-color:#c4b5fd; cursor:default;">
+      </div>
+      <div class="form-group"><label>বাবার নাম</label>
+        <input id="dm-info-father" readonly placeholder="—" style="font-size:15px; background:#f0fdf4; color:#166534; font-weight:600; border-color:#86efac; cursor:default;">
+      </div>
+      <div class="form-group full"><label>মায়ের নাম</label>
+        <input id="dm-info-mother" readonly placeholder="—" style="font-size:15px; background:#fdf2f8; color:#9d174d; font-weight:600; border-color:#f9a8d4; cursor:default;">
+      </div>
+      <div class="form-group full"><label>গন্তব্য / কারণ *</label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 14px;background:#e8f5e9;border:2px solid #43a047;border-radius:10px;font-weight:700;font-size:13px;color:#1b5e20;">
+            <input type="radio" name="dm-dest" value="সরকারি প্রাথমিক বিদ্যালয়" style="width:16px;height:16px;accent-color:#43a047;"> 🏛️ সরকারি প্রাথমিক বিদ্যালয়
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 14px;background:#e3f2fd;border:2px solid #1e88e5;border-radius:10px;font-weight:700;font-size:13px;color:#0d47a1;">
+            <input type="radio" name="dm-dest" value="কিন্ডার গার্ডেন" style="width:16px;height:16px;accent-color:#1e88e5;"> 🌸 কিন্ডার গার্ডেন
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 14px;background:#fff3e0;border:2px solid #fb8c00;border-radius:10px;font-weight:700;font-size:13px;color:#e65100;">
+            <input type="radio" name="dm-dest" value="মাদ্রাসা" style="width:16px;height:16px;accent-color:#fb8c00;"> 🕌 মাদ্রাসা
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 14px;background:#f3e5f5;border:2px solid #8e24aa;border-radius:10px;font-weight:700;font-size:13px;color:#4a148c;">
+            <input type="radio" name="dm-dest" value="গ্রামের বাড়ি চলে গেছে" style="width:16px;height:16px;accent-color:#8e24aa;"> 🏡 গ্রামের বাড়ি চলে গেছে
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:9px 14px;background:#fce4ec;border:2px solid #e91e63;border-radius:10px;font-weight:700;font-size:13px;color:#880e4f;">
+            <input type="radio" name="dm-dest" value="পড়াশোনা করে না" style="width:16px;height:16px;accent-color:#e91e63;"> 📚 পড়াশোনা করে না
+          </label>
+        </div>
+      </div>
+      <div class="form-group"><label>🏠 Home Visit হয়েছে কি?</label>
+        <select id="dm-home-visit" style="font-size:15px;">
+          <option value="">— বেছে নিন —</option>
+          <option value="হ্যাঁ">✅ হ্যাঁ</option>
+          <option value="না">❌ না</option>
+        </select>
+      </div>
+      <div class="form-group"><label>ছাড়ার তারিখ</label>
+        <input id="dm-date" type="date" style="font-size:15px;">
+      </div>
+    </div>
+    <div id="dropout-modal-msg"></div>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="closeDropoutModal()">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveDropout()">💾 ঝরে পড়া হিসেবে চিহ্নিত করুন</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-app -->
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-bottom-nav" id="mob-bottom-nav">
+  <div class="mobile-nav-inner">
+    <button class="mob-nav-btn active" id="mob-btn-dashboard" onclick="showTab('dashboard', document.querySelector('.nav button:nth-child(1)')); setMobActive('dashboard')">
+      <span class="mn-icon">🏠</span>ড্যাশবোর্ড
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-add" onclick="showTab('add', document.querySelector('.nav button:nth-child(2)')); setMobActive('add')">
+      <span class="mn-icon">➕</span>ভর্তি
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-students" onclick="showTab('students', document.querySelector('.nav button:nth-child(3)')); setMobActive('students')">
+      <span class="mn-icon">👥</span>তালিকা
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-results" onclick="showTab('results', document.querySelector('.nav button:nth-child(4)')); setMobActive('results')">
+      <span class="mn-icon">📝</span>রেজাল্ট
+    </button>
+    <button class="mob-nav-btn" id="mob-btn-more" onclick="toggleMobMore()">
+      <span class="mn-icon">⋯</span>আরো
+    </button>
+  </div>
+</div>
+
+<!-- MOBILE MORE MENU -->
+<div id="mob-more-menu" style="display:none; position:fixed; bottom:70px; left:0; right:0; z-index:99; background:#fff; border-top:1.5px solid var(--border); box-shadow:0 -4px 20px rgba(0,0,0,0.1); padding:12px 16px;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('marksheet', document.querySelector('.nav button:nth-child(5)')); closeMobMore(); setMobActive('marksheet')">📄 মার্কশিট</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('promotion', document.querySelector('.nav button:nth-child(6)')); closeMobMore(); setMobActive('promotion')">🎓 প্রমোশন</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('ipemis', document.querySelector('.nav button:nth-child(7)')); closeMobMore(); setMobActive('ipemis')">📊 IPEMIS</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('dropout', document.querySelector('.nav button:nth-child(8)')); closeMobMore();">🚶 ঝরে পড়া</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('repeater', document.querySelector('.nav button:nth-child(9)')); closeMobMore();">🔁 রিপিটার তালিকা</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="showTab('users', document.querySelector('.nav button:nth-child(9)')); closeMobMore(); setMobActive('users')">👤 ব্যবহারকারী</button>
+    <button class="btn btn-secondary" style="justify-content:center;" onclick="doLogout(); closeMobMore()">🚪 লগআউট</button>
+  </div>
+</div>
+
+<!-- SCHOOL MODAL -->
+<div class="modal-overlay" id="school-modal">
+  <div class="modal-box">
+    <h3>🏫 বিদ্যালয়ের নাম সেট করুন</h3>
+    <input id="school-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="বিদ্যালয়ের পূর্ণ নাম লিখুন">
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="closeModal()">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveSchoolName()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div class="modal-overlay" id="edit-modal" onclick="if(event.target===this)closeEditModal()">
+  <div class="modal-box" style="max-width:640px;width:95%;max-height:90vh;overflow-y:auto;">
+    <h3 style="margin-bottom:16px;font-size:16px;font-weight:800;color:var(--purple);">✏️ শিক্ষার্থীর তথ্য সম্পাদনা</h3>
+    <input type="hidden" id="edit-id">
+    <div style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;padding:5px 10px;background:var(--purple-light);border-radius:6px;display:inline-block;">ব্যক্তিগত তথ্য</div>
+    <div class="form-grid" style="margin-bottom:14px;">
+      <div class="form-group"><label>শিক্ষার্থীর নাম *</label><input id="edit-name" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      <div class="form-group"><label>ক্লাস *</label>
+        <select id="edit-class"><option value="">— বেছে নিন —</option><option value="sishu">শিশু শ্রেণি (৪+)</option><option value="0">প্রাক-প্রাথমিক</option><option value="1">প্রথম শ্রেণি</option><option value="2">দ্বিতীয় শ্রেণি</option><option value="3">তৃতীয় শ্রেণি</option><option value="4">চতুর্থ শ্রেণি</option><option value="5">পঞ্চম শ্রেণি</option></select></div>
+      <div class="form-group"><label>শাখা</label><input id="edit-branch" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      <div class="form-group"><label>রোল নম্বর *</label><input id="edit-roll" lang="bn"></div>
+      <div class="form-group"><label>লিঙ্গ</label>
+        <select id="edit-gender"><option value="">— বেছে নিন —</option><option>ছেলে</option><option>মেয়ে</option></select></div>
+      <div class="form-group"><label>ধর্ম</label>
+        <select id="edit-religion"><option value="">— বেছে নিন —</option><option>ইসলাম</option><option>হিন্দু</option><option>খ্রিষ্টান</option><option>বৌদ্ধ</option><option>অন্যান্য</option></select></div>
+      <div class="form-group"><label>জন্ম তারিখ</label><input id="edit-dob" type="date"></div>
+      <div class="form-group"><label>নিবন্ধন নম্বর</label><input id="edit-reg" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      <div class="form-group full" style="background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;padding:12px 16px;"><label style="color:#92400e;">♿ বিশেষ চাহিদা সম্পন্ন শিশু?</label><select id="edit-special" style="margin-top:4px;"><option value="">না (সাধারণ শিক্ষার্থী)</option><option value="হ্যাঁ">হ্যাঁ — বিশেষ চাহিদা সম্পন্ন</option></select></div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;padding:5px 10px;background:var(--purple-light);border-radius:6px;display:inline-block;">অভিভাবকের তথ্য</div>
+    <div class="form-grid" style="margin-bottom:18px;">
+      <div class="form-group"><label>পিতার নাম</label><input id="edit-father" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      <div class="form-group"><label>পিতার NID</label><input id="edit-father-nid" inputmode="numeric"></div>
+      <div class="form-group"><label>মাতার নাম</label><input id="edit-mother" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+      <div class="form-group"><label>মাতার NID</label><input id="edit-mother-nid" inputmode="numeric"></div>
+      <div class="form-group"><label>মোবাইল</label><input id="edit-phone" placeholder="01XXXXXXXXX"></div>
+      <div class="form-group"><label>ভর্তির বছর</label><input id="edit-year" placeholder="যেমন: 2025"></div>
+      <div class="form-group full"><label>ঠিকানা</label><input id="edit-address" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text"></div>
+    </div>
+    <div id="edit-msg"></div>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="closeEditModal()">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveEditStudent()">💾 সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+// ============================================================
+// CHROME BENGALI TYPING FIX — JavaScript
+// ============================================================
+
+
+/* ===== GOOGLE SHEET SERVER ===== */
+let GAS_URL = localStorage.getItem('sms_gas_url') || '';
+
+let students  = [];
+let results   = {};
+let schoolName = '';
+let promotionHistory = [];
+
+/* ===== SYNC CODE SYSTEM ===== */
+// Bin ID কে ছোট্ট human-readable code এ convert করা
+function initSyncCode() {
+  const el = document.getElementById('my-sync-code');
+  if (!el) return;
+  GAS_URL = localStorage.getItem('sms_gas_url') || '';
+  el.textContent = GAS_URL ? '✅ সংযুক্ত' : '— সেট করা নেই —';
+}
+
+function saveGasUrl() {
+  const input = document.getElementById('gas-url-input');
+  const msg   = document.getElementById('sync-msg');
+  if (!input) return;
+  const url = input.value.trim();
+  if (!url.startsWith('https://script.google.com')) {
+    msg.style.color='#dc2626'; msg.textContent='❌ সঠিক Google Apps Script URL দিন'; return;
+  }
+  GAS_URL = url;
+  localStorage.setItem('sms_gas_url', url);
+  msg.style.color='#059669'; msg.textContent='✅ সংযুক্ত হয়েছে! ডেটা লোড হচ্ছে...'; showToast('☁️ Google Sheet সফলভাবে সংযুক্ত হয়েছে!');
+  initSyncCode();
+  const inp = document.getElementById('gas-url-input');
+  if (inp) inp.value = GAS_URL;
+  setTimeout(() => { msg.textContent=''; }, 3000);
+  cloudLoad();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initSyncCode();
+  const inp = document.getElementById('gas-url-input');
+  if (inp && GAS_URL) inp.value = GAS_URL;
+});
+
+// Loading overlay
+
+function showLoading(msg) {
+  let el = document.getElementById('cloud-loading');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'cloud-loading';
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(124,58,237,0.18);z-index:99999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px);';
+    el.innerHTML = `<div style="background:#fff;border-radius:16px;padding:28px 36px;text-align:center;box-shadow:0 8px 40px rgba(124,58,237,0.2);">
+      <div style="font-size:36px;margin-bottom:10px;">☁️</div>
+      <div id="cloud-loading-msg" style="font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;font-size:15px;color:#7c3aed;font-weight:700;">${msg}</div>
+    </div>`;
+    document.body.appendChild(el);
+  } else {
+    document.getElementById('cloud-loading-msg').textContent = msg;
+    el.style.display = 'flex';
+  }
+}
+function hideLoading() {
+  const el = document.getElementById('cloud-loading');
+  if (el) el.style.display = 'none';
+}
+
+async function cloudLoad() {
+  if (!GAS_URL) {
+    loadFromLocal();
+    return;
+  }
+  showLoading('Google Sheet থেকে ডেটা লোড হচ্ছে...');
+  try {
+    const res  = await fetch(GAS_URL + '?action=load');
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error);
+    const rec  = json.data;
+    students   = rec.students  || [];
+    results    = rec.results   || {};
+    schoolName = rec.school    || '';
+    if (rec.users && rec.users.length > 0) {
+      const cloudUsers = rec.users;
+      const localUsers = getUsers();
+      // Merge: cloud users + local-only users (নতুন তৈরি users হারাবে না)
+      const merged = [...cloudUsers];
+      localUsers.forEach(lu => {
+        if (!merged.find(cu => cu.username === lu.username)) {
+          merged.push(lu);
+        }
+      });
+      if (!merged.find(u => u.username === 'admin')) {
+        const localAdmin = localUsers.find(u => u.username === 'admin');
+        if (localAdmin) merged.unshift(localAdmin);
+      }
+      localStorage.setItem('sms_users', JSON.stringify(merged));
+    }
+    if (rec.promo) {
+      promotionHistory = rec.promo;
+      localStorage.setItem('sms_promo_history', JSON.stringify(rec.promo));
+    }
+    hideLoading();
+    initSchool(); updateDashboard(); applyRoleRestrictions(); initIPEMISYears(); initBVYears();
+  } catch(e) {
+    hideLoading();
+    loadFromLocal();
+  }
+}
+
+function loadFromLocal() {
+  students   = JSON.parse(localStorage.getItem('sms_students') || '[]');
+  results    = JSON.parse(localStorage.getItem('sms_results')  || '{}');
+  schoolName = localStorage.getItem('sms_school') || '';
+  promotionHistory = JSON.parse(localStorage.getItem('sms_promo_history') || '[]');
+  initSchool(); updateDashboard(); applyRoleRestrictions(); initIPEMISYears(); initBVYears();
+}
+
+async function cloudSave() {
+  localStorage.setItem('sms_students', JSON.stringify(students));
+  localStorage.setItem('sms_results',  JSON.stringify(results));
+  localStorage.setItem('sms_school',   schoolName);
+  if (!GAS_URL) return;
+  const users = getUsers();
+  const promo = JSON.parse(localStorage.getItem('sms_promo_history') || '[]');
+  const payload = JSON.stringify({ students, results, school: schoolName, users, promo });
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload
+    });
+  } catch(e) { console.warn('Cloud save failed, saved locally.'); }
+}
+
+
+/* ===== AUTH ===== */
+function getUsers() {
+  const def = [{ username:'admin', password: btoa('admin123'), name:'অ্যাডমিন', role:'admin' }];
+  try { return JSON.parse(localStorage.getItem('sms_users') || JSON.stringify(def)); }
+  catch(e) { return def; }
+}
+function saveUsers(u) { localStorage.setItem('sms_users', JSON.stringify(u)); cloudSave(); }
+
+let currentUser = null;
+
+async function doLogin() {
+  const uname = document.getElementById('login-user').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const err   = document.getElementById('login-error');
+  const btn   = document.querySelector('.login-btn');
+  err.style.display='none';
+  if (!uname || !pass) { err.style.display='block'; err.textContent='❌ ইউজারনেম এবং পাসওয়ার্ড দিন।'; return; }
+
+  // আগে local users দিয়েই check করো — যদি match হয় সাথে সাথে login করো
+  const localUsers = getUsers();
+  const quickFound = localUsers.find(u => {
+    if (u.username !== uname) return false;
+    return u.password === btoa(pass) || u.password === pass || atob(u.password||'') === pass;
+  });
+  if (quickFound) {
+    finishLogin(quickFound);
+    return;
+  }
+
+  // Local এ না পেলে Cloud থেকে আনার চেষ্টা (max 4 সেকেন্ড)
+  btn.textContent = '⏳ যাচাই হচ্ছে...'; btn.disabled = true;
+  try {
+    const cloudUsers = await Promise.race([
+      fetchCloudUsers(),
+      new Promise(res => setTimeout(() => res(null), 4000))
+    ]);
+    if (cloudUsers && cloudUsers.length > 0) {
+      const merged = [...cloudUsers];
+      localUsers.forEach(lu => {
+        if (!merged.find(cu => cu.username === lu.username)) merged.push(lu);
+      });
+      localStorage.setItem('sms_users', JSON.stringify(merged));
+    }
+  } catch(e) { /* cloud error, local দিয়েই চলো */ }
+  btn.textContent = '🔐 লগইন করুন'; btn.disabled = false;
+
+  const users = getUsers();
+  const found = users.find(u => {
+    if (u.username !== uname) return false;
+    return u.password === btoa(pass) || u.password === pass || atob(u.password||'') === pass;
+  });
+
+  if (!found) {
+    err.style.display='block';
+    err.textContent='❌ ভুল ইউজারনেম বা পাসওয়ার্ড!';
+    document.getElementById('login-pass').value='';
+    return;
+  }
+  finishLogin(found);
+}
+
+function finishLogin(found) {
+  currentUser = found;
+  sessionStorage.setItem('sms_session', JSON.stringify({username: found.username, name: found.name, role: found.role}));
+  document.getElementById('login-error').style.display='none';
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-app').style.display='block';
+  cloudLoad();
+}
+
+// Login এর আগে শুধু users fetch করো
+async function fetchCloudUsers() {
+  if (!GAS_URL) return null;
+  try {
+    const res = await fetch(GAS_URL + '?action=load');
+    if (!res.ok) return null;
+    const json = await res.json();
+    return (json.ok && json.data && json.data.users && json.data.users.length > 0) ? json.data.users : null;
+  } catch(e) { return null; }
+}
+
+function doLogout() {
+  if (!confirm('লগআউট করবেন?')) return;
+  currentUser = null;
+  localStorage.removeItem('sms_session');
+  sessionStorage.removeItem('sms_session');
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('main-app').style.display='none';
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+}
+
+function applyRoleRestrictions() {
+  if (!currentUser) return;
+  // viewer: hide add/delete/results entry
+  const isViewer = currentUser.role === 'viewer';
+  const isTeacher = currentUser.role === 'teacher';
+  // Show logged in user in header
+  const hdr = document.querySelector('.header h1 span');
+  if (hdr) hdr.textContent = `${currentUser.name || currentUser.username} (${roleName(currentUser.role)}) লগইন করেছেন`;
+  // Hide user management for non-admins
+  if (currentUser.role !== 'admin') {
+    // Desktop nav
+    document.querySelectorAll('.nav button').forEach(b => {
+      if (b.textContent.includes('ব্যবহারকারী')) b.style.display='none';
+    });
+    // Mobile "আরো" menu
+    document.querySelectorAll('#mob-more-menu button').forEach(b => {
+      if (b.textContent.includes('ব্যবহারকারী')) b.style.display='none';
+    });
+    // Mobile bottom nav
+    document.querySelectorAll('.mob-nav button').forEach(b => {
+      if (b.textContent.includes('ব্যবহারকারী')) b.style.display='none';
+    });
+    // Hide the actual users tab section
+    const usersSection = document.getElementById('tab-users');
+    if (usersSection) usersSection.style.display='none';
+  }
+}
+
+function togglePassVis() {
+  const inp = document.getElementById('login-pass');
+  const btn = document.getElementById('pass-eye-btn');
+  if (!inp || !btn) return;
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+    btn.title = 'পাসওয়ার্ড লুকান';
+    btn.style.background = '#ede9fe';
+    btn.style.color = '#7c3aed';
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁️';
+    btn.title = 'পাসওয়ার্ড দেখুন';
+    btn.style.background = '#f3f4f6';
+    btn.style.color = '#6b7280';
+  }
+}
+
+function toggleNuPassVis() {
+  const inp = document.getElementById('nu-pass');
+  const btn = document.getElementById('nu-pass-eye');
+  if (inp.type === 'password') {
+    inp.type = 'text'; btn.textContent = '🙈'; btn.title = 'পাসওয়ার্ড লুকান';
+  } else {
+    inp.type = 'password'; btn.textContent = '👁️'; btn.title = 'পাসওয়ার্ড দেখুন';
+  }
+}
+
+function resetAdminPassword() {
+  if (!confirm('admin পাসওয়ার্ড "admin123" তে রিসেট করবেন?')) return;
+  // সব user data clear করে fresh default দাও
+  const freshAdmin = [{ username:'admin', password: btoa('admin123'), name:'অ্যাডমিন', role:'admin' }];
+  localStorage.setItem('sms_users', JSON.stringify(freshAdmin));
+  // পুরনো session clear করো
+  localStorage.removeItem('sms_session');
+  sessionStorage.removeItem('sms_session');
+  alert('✅ পাসওয়ার্ড রিসেট হয়েছে!\nUsername: admin\nPassword: admin123\n\nএখন login করুন।');
+}
+
+function roleName(r) { return r==='admin'?'অ্যাডমিন':r==='teacher'?'শিক্ষক':'দর্শক'; }
+
+// Check existing session on load
+(function checkSession() {
+  // localStorage এবং sessionStorage দুটোই check করো
+  const s = sessionStorage.getItem('sms_session');
+  if (s) {
+    try {
+      const sess = JSON.parse(s);
+      const users = getUsers();
+      const found = users.find(u => u.username === sess.username);
+      if (found) {
+        currentUser = found;
+        // sessionStorage এ session রাখো (browser বন্ধ হলে clear হবে)
+        document.getElementById('login-screen').style.display='none';
+        document.getElementById('main-app').style.display='block';
+        cloudLoad();
+      }
+    } catch(e) {}
+  }
+})();
+
+/* ===== USER MANAGEMENT ===== */
+function addUser() {
+  const uname = document.getElementById('nu-user').value.trim();
+  const pass  = document.getElementById('nu-pass').value;
+  const name  = document.getElementById('nu-name').value.trim();
+  const role  = document.getElementById('nu-role').value;
+  const msg   = document.getElementById('users-msg');
+  if (!uname || !pass) { msg.className='msg error'; msg.textContent='❌ ইউজারনেম ও পাসওয়ার্ড আবশ্যিক।'; return; }
+  if (pass.length < 4) { msg.className='msg error'; msg.textContent='❌ পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।'; return; }
+  const users = getUsers();
+  if (users.find(u => u.username === uname)) { msg.className='msg error'; msg.textContent='❌ এই ইউজারনেম আগেই আছে।'; return; }
+  users.push({ username: uname, password: btoa(pass), name, role });
+  saveUsers(users);
+  msg.className='msg success'; msg.textContent=`✅ "${uname}" ব্যবহারকারী সফলভাবে যোগ করা হয়েছে!`; showToast(`👤 "${uname}" ব্যবহারকারী যোগ হয়েছে!`);
+  document.getElementById('nu-user').value='';
+  document.getElementById('nu-pass').value='';
+  document.getElementById('nu-name').value='';
+  renderUserList();
+  setTimeout(()=>{msg.className='';msg.textContent='';},3000);
+}
+
+function deleteUser(uname) {
+  if (uname === 'admin') { alert('ডিফল্ট admin ব্যবহারকারী মুছা যাবে না।'); return; }
+  if (currentUser && currentUser.username === uname) { alert('নিজের অ্যাকাউন্ট মুছা যাবে না।'); return; }
+  if (!confirm(`"${uname}" ব্যবহারকারীকে মুছে ফেলবেন?`)) return;
+  const users = getUsers().filter(u => u.username !== uname);
+  saveUsers(users);
+  renderUserList();
+}
+
+function renderUserList() {
+  const users = getUsers();
+  const area  = document.getElementById('user-list-area');
+  if (!area) return;
+  area.innerHTML = `<div class="user-panel" style="padding:0;">${users.map(u=>`
+    <div class="user-row">
+      <div class="user-avatar">${(u.name||u.username).charAt(0).toUpperCase()}</div>
+      <div class="user-info">
+        <div class="uname">${u.name||u.username} <span style="font-size:11px;color:var(--text-muted);">(@${u.username})</span></div>
+        <div class="urole">🔑 ${roleName(u.role)}</div>
+      </div>
+      ${currentUser && currentUser.username===u.username ? '<span class="current-user-badge">✅ আপনি</span>' : ''}
+      ${u.username!=='admin' ? `<button class="btn-danger-sm" onclick="deleteUser('${u.username}')">🗑️ মুছুন</button>` : '<span style="font-size:11px;color:#c4b5fd;">সুরক্ষিত</span>'}
+    </div>`).join('')}
+  </div>`;
+}
+
+function changePassword() {
+  const old  = document.getElementById('cp-old').value;
+  const nw   = document.getElementById('cp-new').value;
+  const nw2  = document.getElementById('cp-new2').value;
+  const msg  = document.getElementById('cp-msg');
+  if (!old||!nw||!nw2) { msg.className='msg error'; msg.textContent='❌ সব ঘর পূরণ করুন।'; return; }
+  if (nw !== nw2) { msg.className='msg error'; msg.textContent='❌ নতুন পাসওয়ার্ড দুটো মিলছে না।'; return; }
+  if (nw.length < 4) { msg.className='msg error'; msg.textContent='❌ পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।'; return; }
+  const users = getUsers();
+  const idx   = users.findIndex(u => u.username === currentUser.username);
+  if (idx===-1 || users[idx].password !== btoa(old)) { msg.className='msg error'; msg.textContent='❌ বর্তমান পাসওয়ার্ড ভুল।'; return; }
+  users[idx].password = btoa(nw);
+  saveUsers(users);
+  msg.className='msg success'; msg.textContent='✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!'; showToast('🔒 পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+  document.getElementById('cp-old').value='';
+  document.getElementById('cp-new').value='';
+  document.getElementById('cp-new2').value='';
+  setTimeout(()=>{msg.className='';msg.textContent='';},3000);
+}
+
+// বিষয় এবং পূর্ণমান — image অনুযায়ী
+// simple: true মানে শুধু একটা মোট নম্বর ঘর (ধারাবাহিক/সামষ্টিক নেই)
+const SUBJECT_CONFIG = [
+  { name: 'বাংলা',                              total: 100, simple: false },
+  { name: 'ইংরেজি',                             total: 100, simple: false },
+  { name: 'গণিত',                               total: 100, simple: false },
+  { name: 'বিজ্ঞান',                            total: 100, simple: false },
+  { name: 'বাংলাদেশ ও বিশ্বপরিচয়',            total: 100, simple: false },
+  { name: 'ধর্মশিক্ষা',                         total: 100, simple: false },
+  { name: 'শরীরিক ও মানসিক স্বাস্থ্য শিক্ষা', total: 50,  simple: true  },
+  { name: 'শিল্পকলা',                           total: 50,  simple: true  },
+];
+const SUBJECTS       = SUBJECT_CONFIG.map(s => s.name);
+const DHARABAHIK_MAX = 30;  // ধারাবাহিক মূল্যায়ন (শুধু ১০০ নম্বরের বিষয়ে)
+const SOMOSTIK_MAX   = 70;  // সামষ্টিক মূল্যায়ন (শুধু ১০০ নম্বরের বিষয়ে)
+const TOTAL_MAX      = 100; // সর্বোচ্চ নম্বর (১০০ নম্বরের বিষয়ে)
+// মোট পূর্ণমান
+const GRAND_TOTAL_MAX = SUBJECT_CONFIG.reduce((s,x)=>s+x.total, 0);
+
+// প্রাক-প্রাথমিক: ক/খ গ্রেড সিস্টেম
+const PP_SUBJECTS = [
+  'বাংলা',
+  'ইংরেজি',
+  'গণিত',
+  'ধর্ম ও নৈতিক শিক্ষা',
+  'শিল্প কলা',
+  'সংগীত',
+  'শারীরিক শিক্ষা',
+  'আমার পরিবেশ'
+];
+// ক = ভালো, খ = উন্নতির প্রয়োজন
+const PP_GRADE_LABELS = { 'ক': 'ভালো', 'খ': 'উন্নতির প্রয়োজন' };
+function isPP(cls) { return cls === '0' || cls === 0 || cls === 'sishu'; }
+
+function save() { cloudSave(); }
+
+function bn(n) { return String(n).replace(/[\d.]/g, c => c==='.' ? '.' : '০১২৩৪৫৬৭৮৯'[c]); }
+function bnDate(d) {
+  if (!d) return '—';
+  const p = d.split('-');
+  if (p.length === 3) return `${bn(p[2])}-${bn(p[1])}-${bn(p[0])}`;
+  return bn(d);
+}
+
+function initSchool() {
+  const el = document.getElementById('school-display');
+  el.textContent = (schoolName || 'বিদ্যালয়ের নাম') + ' ✏️';
+}
+
+function editSchoolName() {
+  document.getElementById('school-input').value = schoolName;
+  document.getElementById('school-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('school-modal').classList.remove('open'); }
+function saveSchoolName() {
+  schoolName = document.getElementById('school-input').value.trim();
+  save(); initSchool(); closeModal(); showToast('🏫 বিদ্যালয়ের নাম সেভ হয়েছে!');
+}
+
+function showTab(t, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (t === 'dashboard') updateDashboard();
+  if (t === 'students')  renderStudents();
+  if (t === 'promotion') { renderPromoHistory(); }
+  if (t === 'repeater')  { renderRepeaterList(); }
+  if (t === 'users')     { renderUserList(); }
+  if (t === 'ipemis')    { initBVYears(); renderBidyaloy(); }
+  if (t === 'dropout')   { renderDropouts(); }
+}
+
+function setMobActive(tab) {
+  document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('mob-btn-' + tab);
+  if (el) el.classList.add('active');
+}
+
+function toggleMobMore() {
+  const m = document.getElementById('mob-more-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+function closeMobMore() {
+  document.getElementById('mob-more-menu').style.display = 'none';
+}
+document.addEventListener('click', (e) => {
+  const more = document.getElementById('mob-more-menu');
+  const moreBtn = document.getElementById('mob-bottom-nav');
+  if (more && moreBtn && !moreBtn.contains(e.target) && !more.contains(e.target)) {
+    more.style.display = 'none';
+  }
+});
+
+function clsLabel(cls) {
+  if (cls === 'sishu') return 'শিশু শ্রেণি (৪+)';
+  const bn_cls = {'0':'প্রাক-প্রাথমিক','1':'প্রথম শ্রেণি','2':'দ্বিতীয় শ্রেণি','3':'তৃতীয় শ্রেণি','4':'চতুর্থ শ্রেণি','5':'পঞ্চম শ্রেণি'};
+  return bn_cls[String(cls)] || 'শ্রেণি ' + bn(cls);
+}
+
+function updateDashboard() {
+  const active = students.filter(s => s.cls !== 'graduated');
+  document.getElementById('stat-total').textContent = bn(active.length);
+  const sishuEl = document.getElementById('stat-csishu');
+  if (sishuEl) sishuEl.textContent = bn(active.filter(s => s.cls === 'sishu').length);
+  document.getElementById('stat-c0').textContent = bn(active.filter(s => s.cls === '0').length);
+  for (let i = 1; i <= 5; i++)
+    document.getElementById('stat-c' + i).textContent = bn(active.filter(s => s.cls === String(i)).length);
+  document.getElementById('stat-boy').textContent  = bn(active.filter(s => s.gender === 'ছেলে').length);
+  document.getElementById('stat-girl').textContent = bn(active.filter(s => s.gender === 'মেয়ে').length);
+
+  // বিশেষ চাহিদা সম্পন্ন শিশু
+  const specialAll  = active.filter(s => s.special === 'হ্যাঁ');
+  const specialBoy  = specialAll.filter(s => s.gender === 'ছেলে').length;
+  const specialGirl = specialAll.filter(s => s.gender === 'মেয়ে').length;
+  const elSp = document.getElementById('stat-special');
+  const elSpB = document.getElementById('stat-special-boy');
+  const elSpG = document.getElementById('stat-special-girl');
+  if (elSp)  elSp.textContent  = bn(specialAll.length);
+  if (elSpB) elSpB.textContent = bn(specialBoy);
+  if (elSpG) elSpG.textContent = bn(specialGirl);
+
+  // ধর্মভিত্তিক সংখ্যা
+  const RELIGIONS = ['ইসলাম','হিন্দু','খ্রিষ্টান','বৌদ্ধ','অন্যান্য'];
+  const relIds    = ['stat-islam','stat-hindu','stat-christian','stat-buddhist','stat-other'];
+  RELIGIONS.forEach((r, idx) => {
+    const el = document.getElementById(relIds[idx]);
+    if (el) el.textContent = bn(active.filter(s => s.religion === r).length);
+  });
+
+  // ক্লাসভিত্তিক ধর্মীয় breakdown table
+  const relTable = document.getElementById('religion-class-table');
+  if (relTable) {
+    const classes = [['sishu','শিশু শ্রেণি (৪+)'],['0','প্রাক-প্রাথমিক'],['1','প্রথম শ্রেণি'],['2','দ্বিতীয় শ্রেণি'],['3','তৃতীয় শ্রেণি'],['4','চতুর্থ শ্রেণি'],['5','পঞ্চম শ্রেণি']];
+    let totalRow = [0,0,0,0,0,0];
+    relTable.innerHTML = classes.map(([cls, lbl]) => {
+      const all = active.filter(s => s.cls === cls);
+      const counts = RELIGIONS.map(r => all.filter(s => s.religion === r).length);
+      counts.forEach((c,i) => totalRow[i] += c);
+      totalRow[5] += all.length;
+      return `<tr>
+        <td><span class="badge badge-${cls}">${lbl}</span></td>
+        ${counts.map(c => `<td style="text-align:center;font-weight:700;color:var(--text);">${bn(c)}</td>`).join('')}
+        <td style="text-align:center;font-weight:800;color:var(--purple);">${bn(all.length)}</td>
+      </tr>`;
+    }).join('') + `<tr style="background:#f5f3ff;border-top:2px solid var(--purple);">
+      <td style="font-weight:800;">মোট</td>
+      ${totalRow.slice(0,5).map(c => `<td style="text-align:center;font-weight:800;color:var(--purple);">${bn(c)}</td>`).join('')}
+      <td style="text-align:center;font-weight:800;color:var(--purple);">${bn(totalRow[5])}</td>
+    </tr>`;
+  }
+
+  // ক্লাসভিত্তিক ছাত্র/ছাত্রী breakdown
+  const cgGrid = document.getElementById('class-gender-grid');
+  if (cgGrid) {
+    cgGrid.innerHTML = ['sishu','0',1,2,3,4,5].map(i => {
+      const cls = String(i);
+      const all   = active.filter(s => s.cls === cls);
+      const boys  = all.filter(s => s.gender === 'ছেলে').length;
+      const girls = all.filter(s => s.gender === 'মেয়ে').length;
+      const title = cls === 'sishu' ? 'শিশু শ্রেণি (৪+)' : cls === '0' ? 'প্রাক-প্রাথমিক' : {'1':'প্রথম শ্রেণি','2':'দ্বিতীয় শ্রেণি','3':'তৃতীয় শ্রেণি','4':'চতুর্থ শ্রেণি','5':'পঞ্চম শ্রেণি'}[String(i)] || 'শ্রেণি '+bn(i);
+      return `<div class="cg-card">
+        <div class="cg-title">${title}</div>
+        <div class="cg-row">
+          <div class="cg-item cg-boy">
+            <span class="mn-icon" style="font-size:32px;">👦</span>
+            <span class="cg-num">${bn(boys)}</span>
+            <span class="cg-lbl">ছাত্র</span>
+          </div>
+          <div class="cg-item cg-girl">
+            <span class="mn-icon" style="font-size:32px;">👧</span>
+            <span class="cg-num">${bn(girls)}</span>
+            <span class="cg-lbl">ছাত্রী</span>
+          </div>
+        </div>
+        <div class="cg-total">মোট: ${bn(all.length)} জন</div>
+      </div>`;
+    }).join('');
+  }
+
+  const recent = [...active].reverse().slice(0, 5);
+  const wrap = document.getElementById('recent-list');
+  if (!recent.length) {
+    wrap.innerHTML = '<div class="empty-state">🎒<p>এখনো কোনো শিক্ষার্থী যোগ করা হয়নি</p></div>';
+    return;
+  }
+  wrap.innerHTML = '<div class="recent-grid">' + recent.map(s => `
+    <div class="recent-card">
+      <div class="rc-info">
+        <span class="badge badge-${s.cls}">${clsLabel(s.cls)}</span>
+        <span>রোল: ${bn(s.roll)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+      </div>
+      <div style="font-size:11px;color:#a78bfa;margin-top:4px;">${s.date || ''}</div>
+    </div>`).join('') + '</div>';
+}
+
+
+function addStudent() {
+  const name = document.getElementById('f-name').value.trim();
+  const cls  = document.getElementById('f-class').value;
+  const roll = document.getElementById('f-roll').value.trim();
+  const msg  = document.getElementById('add-msg');
+  msg.className = ''; msg.textContent = '';
+  if (!name || !cls || !roll) { msg.className='msg error'; msg.textContent='❌ নাম, ক্লাস এবং রোল নম্বর আবশ্যিক।'; return; }
+  if (students.find(s => s.cls===cls && s.roll===roll)) { msg.className='msg error'; msg.textContent='❌ এই ক্লাসে এই রোল নম্বর আগেই আছে।'; return; }
+  students.push({
+    id: Date.now(), name, cls, roll,
+    branch: document.getElementById('f-branch').value,
+    dob:    document.getElementById('f-dob').value,
+    reg:    document.getElementById('f-reg').value.trim(),
+    gender:   document.getElementById('f-gender').value,
+    religion: document.getElementById('f-religion').value,
+    father: document.getElementById('f-father').value.trim(),
+    fatherNid: document.getElementById('f-father-nid').value.trim(),
+    mother: document.getElementById('f-mother').value.trim(),
+    motherNid: document.getElementById('f-mother-nid').value.trim(),
+    phone:  document.getElementById('f-phone').value.trim(),
+    year:   document.getElementById('f-year').value.trim(),
+    address:document.getElementById('f-address').value.trim(),
+    special: document.getElementById('f-special').value,
+    date:   new Date().toLocaleDateString('bn-BD'),
+    
+  });
+  save();
+  msg.className='msg success'; msg.textContent=`✅ "${name}" সফলভাবে ভর্তি হয়েছে!`; showToast(`🎒 "${name}" সফলভাবে ভর্তি হয়েছে!`);
+  clearForm(); updateDashboard();
+}
+
+function clearForm() {
+  ['f-name','f-class','f-branch','f-roll','f-dob','f-reg','f-gender','f-religion','f-special','f-father','f-father-nid','f-mother','f-mother-nid','f-phone','f-year','f-address']
+    .forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+}
+
+function religionColor(r) {
+  const map = {
+    'ইসলাম':    { bg:'#eff6ff', text:'#1d4ed8', border:'#bfdbfe' },
+    'হিন্দু':   { bg:'#fff7ed', text:'#c2410c', border:'#fed7aa' },
+    'খ্রিষ্টান':{ bg:'#f0fdf4', text:'#166534', border:'#86efac' },
+    'বৌদ্ধ':   { bg:'#fefce8', text:'#854d0e', border:'#fde047' },
+    'অন্যান্য': { bg:'#f5f3ff', text:'#6d28d9', border:'#c4b5fd' },
+  };
+  return map[r] || { bg:'#f3f4f6', text:'#374151', border:'#d1d5db' };
+}
+
+function renderStudents() {
+  const q  = document.getElementById('search').value.trim().toLowerCase();
+  const fc = document.getElementById('filter-class').value;
+  let list = students.filter(s => s.cls !== 'graduated');
+  if (fc) list = list.filter(s => s.cls===fc);
+  if (q)  list = list.filter(s => s.name.toLowerCase().includes(q) || s.roll.includes(q));
+  list.sort((a,b) => Number(a.roll)-Number(b.roll));
+  const tbody = document.getElementById('student-list');
+  if (!list.length) { tbody.innerHTML='<tr><td colspan="14"><div class="empty-state">🔍<p>কোনো শিক্ষার্থী পাওয়া যায়নি</p></div></td></tr>'; return; }
+  tbody.innerHTML = list.map(s => `<tr>
+    <td><b>${bn(s.roll)}</b></td>
+    <td style="text-align:left;"><b>${s.name||'—'}</b>${s.repeater ? '&nbsp;<span style="display:inline-block;white-space:nowrap;font-size:10px;padding:2px 7px;border-radius:12px;font-weight:700;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;">🔁 রিপিটার</span>' : ''}</td>
+    <td><span class="badge badge-${s.cls}">${clsLabel(s.cls)}</span></td>
+    <td style="color:var(--teal);font-weight:600;">${s.branch||'—'}</td>
+    <td>${s.gender||'—'}</td>
+    <td>${s.religion ? `<span style="font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;background:${religionColor(s.religion).bg};color:${religionColor(s.religion).text};border:1px solid ${religionColor(s.religion).border};">${s.religion}</span>` : '—'}</td>
+    <td>${s.special==='হ্যাঁ' ? '<span style="font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">♿ হ্যাঁ</span>' : '<span style="font-size:11px;color:#9ca3af;">না</span>'}</td>
+    <td style="font-size:12px;color:#6b7280;">${s.reg||'—'}</td>
+    <td>${s.father||'—'}</td>
+    <td style="font-size:12px;color:#6b7280;">${s.fatherNid||'—'}</td>
+    <td style="color:var(--pink);">${s.mother||'—'}</td>
+    <td style="font-size:12px;color:#6b7280;">${s.motherNid||'—'}</td>
+    <td>${s.phone||'—'}</td>
+    <td style="white-space:nowrap;">
+      <button class="btn-info-sm" onclick="openEditModal(${s.id})" style="margin-right:4px;">✏️ সম্পাদনা</button>
+      <button class="btn-danger-sm" onclick="deleteStudent(${s.id})">🗑️ মুছুন</button>
+    </td>
+  </tr>`).join('');
+}
+
+function deleteStudent(id) {
+  if (!confirm('এই শিক্ষার্থীকে স্থায়ীভাবে মুছে ফেলবেন?')) return;
+  students = students.filter(s => s.id!==id);
+  save(); renderStudents(); updateDashboard(); showToast('🗑️ শিক্ষার্থী মুছে ফেলা হয়েছে!', 'info');
+}
+
+function openEditModal(id) {
+  const s = students.find(s => s.id === id);
+  if (!s) return;
+  document.getElementById('edit-id').value        = s.id;
+  document.getElementById('edit-name').value      = s.name || '';
+  document.getElementById('edit-class').value     = s.cls  || '';
+  document.getElementById('edit-branch').value    = s.branch || '';
+  document.getElementById('edit-roll').value      = s.roll || '';
+  document.getElementById('edit-gender').value    = s.gender || '';
+  document.getElementById('edit-religion').value  = s.religion || '';
+  document.getElementById('edit-dob').value       = s.dob || '';
+  document.getElementById('edit-reg').value       = s.reg || '';
+  document.getElementById('edit-father').value    = s.father || '';
+  document.getElementById('edit-father-nid').value= s.fatherNid || '';
+  document.getElementById('edit-mother').value    = s.mother || '';
+  document.getElementById('edit-mother-nid').value= s.motherNid || '';
+  document.getElementById('edit-phone').value     = s.phone || '';
+  document.getElementById('edit-year').value      = s.year || '';
+  document.getElementById('edit-address').value   = s.address || '';
+  document.getElementById('edit-special').value    = s.special || '';
+  document.getElementById('edit-msg').className   = '';
+  document.getElementById('edit-msg').textContent = '';
+  document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+}
+
+function saveEditStudent() {
+  const id      = Number(document.getElementById('edit-id').value);
+  const name    = document.getElementById('edit-name').value.trim();
+  const cls     = document.getElementById('edit-class').value;
+  const roll    = document.getElementById('edit-roll').value.trim();
+  const msg     = document.getElementById('edit-msg');
+  msg.className = ''; msg.textContent = '';
+  if (!name || !cls || !roll) { msg.className='msg error'; msg.textContent='❌ নাম, ক্লাস এবং রোল নম্বর আবশ্যিক।'; return; }
+  // duplicate roll check (same cls, different id)
+  if (students.find(s => s.cls===cls && s.roll===roll && s.id!==id)) {
+    msg.className='msg error'; msg.textContent='❌ এই ক্লাসে এই রোল নম্বর আগেই আছে।'; return;
+  }
+  students = students.map(s => {
+    if (s.id !== id) return s;
+    return { ...s,
+      name, cls, roll,
+      branch:    document.getElementById('edit-branch').value,
+      dob:       document.getElementById('edit-dob').value,
+      reg:       document.getElementById('edit-reg').value.trim(),
+      gender:    document.getElementById('edit-gender').value,
+      religion:  document.getElementById('edit-religion').value,
+      father:    document.getElementById('edit-father').value.trim(),
+      fatherNid: document.getElementById('edit-father-nid').value.trim(),
+      mother:    document.getElementById('edit-mother').value.trim(),
+      motherNid: document.getElementById('edit-mother-nid').value.trim(),
+      phone:     document.getElementById('edit-phone').value.trim(),
+      year:      document.getElementById('edit-year').value.trim(),
+      address:   document.getElementById('edit-address').value.trim(),
+      special:   document.getElementById('edit-special').value,
+    };
+  });
+  save();
+  msg.className='msg success'; msg.textContent='✅ তথ্য সফলভাবে আপডেট হয়েছে!'; showToast('💾 তথ্য সফলভাবে আপডেট হয়েছে!');
+  renderStudents(); updateDashboard();
+  setTimeout(() => closeEditModal(), 900);
+}
+
+function loadResultStudents() {
+  const cls  = document.getElementById('res-class').value;
+  const area = document.getElementById('result-area');
+  const btn  = document.getElementById('save-result-btn');
+  if (!cls) { area.innerHTML='<p style="color:#c4b5fd;font-size:14px;padding:24px 0;text-align:center;">⬆️ প্রথমে শ্রেণি বেছে নিন</p>'; btn.style.display='none'; return; }
+  const list = students.filter(s => s.cls===cls).sort((a,b) => Number(a.roll)-Number(b.roll));
+  if (!list.length) { area.innerHTML='<p style="color:#c4b5fd;font-size:14px;padding:24px 0;text-align:center;">এই ক্লাসে কোনো শিক্ষার্থী নেই</p>'; btn.style.display='none'; return; }
+  btn.style.display='flex';
+
+  // ===== প্রাক-প্রাথমিক: ক/খ গ্রেড সিস্টেম =====
+    if (isPP(cls)) {
+    const studentRows = list.map(s=>`<tr>
+      <td><b>${bn(s.roll)}</b></td>
+      <td>${s.name}</td>
+      <td style="text-align:center;">
+        <select id="pp_${s.id}" style="font-size:14px;padding:7px 12px;border:1.5px solid var(--border);border-radius:8px;background:#f0fdf4;color:#065f46;font-weight:700;cursor:pointer;font-family:'Noto Sans Bengali','Hind Siliguri',sans-serif;min-width:210px;">
+          <option value="">— বেছে নিন —</option>
+          <option value="ক">ক = ভালো</option>
+          <option value="খ">খ = উন্নতির প্রয়োজন</option>
+        </select>
+      </td>
+    </tr>`).join('');
+
+    area.innerHTML=`<div style="overflow-x:auto;margin-top:12px;border-radius:10px;border:1px solid var(--border);">
+      <div style="padding:10px 14px;background:#f0fdf4;font-size:12px;color:#059669;font-weight:700;border-bottom:1px solid var(--border);">
+        🌱 প্রাক-প্রাথমিক মূল্যায়ন — ক = ভালো &nbsp;|&nbsp; খ = উন্নতির প্রয়োজন
+      </div>
+      <table class="result-table" style="min-width:400px;">
+        <thead>
+          <tr style="background:linear-gradient(135deg,#0d9488,#059669);">
+            <th style="vertical-align:middle;">রোল</th>
+            <th style="vertical-align:middle;">নাম</th>
+            <th style="text-align:center;vertical-align:middle;">মূল্যায়ন</th>
+          </tr>
+        </thead>
+        <tbody>${studentRows}</tbody>
+      </table></div>`;
+
+    const exam = document.getElementById('res-exam').value;
+    const year = document.getElementById('res-year').value || new Date().getFullYear();
+    const key  = `${cls}_${exam}_${year}`;
+    if (results[key]) {
+      list.forEach(s => {
+        const el = document.getElementById(`pp_${s.id}`);
+        if (el && results[key][s.id] !== undefined) el.value = results[key][s.id];
+      });
+    }
+    return;
+  }
+
+  // ===== ক্লাস ১-৫: নম্বর সিস্টেম =====
+  const subjectHeaders = SUBJECT_CONFIG.map((sc,i)=> sc.simple
+    ? `<th colspan="1" style="text-align:center;background:linear-gradient(135deg,#0d9488,#059669);padding:6px 4px;">
+        <div style="font-size:11px;font-weight:700;">${sc.name}</div>
+        <div style="margin-top:4px;">
+          <span style="background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:4px;font-size:10px;">মোট (${sc.total})</span>
+        </div>
+      </th>`
+    : `<th colspan="2" style="text-align:center;background:linear-gradient(135deg,#7c3aed,#db2777);padding:6px 4px;">
+        <div style="font-size:11px;font-weight:700;">${sc.name}</div>
+        <div style="display:flex;gap:2px;justify-content:center;margin-top:4px;">
+          <span style="background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:4px;font-size:10px;">ধারাবাহিক<br>(${bn(DHARABAHIK_MAX)})</span>
+          <span style="background:rgba(255,255,255,0.25);padding:2px 8px;border-radius:4px;font-size:10px;">সামষ্টিক<br>(${bn(SOMOSTIK_MAX)})</span>
+        </div>
+      </th>`
+  ).join('');
+
+  const studentRows = list.map(s=>`<tr>
+    <td><b>${bn(s.roll)}</b></td><td>${s.name}</td>
+    ${SUBJECT_CONFIG.map((sc,i)=> sc.simple
+      ? `<td><input type="number" min="0" max="${sc.total}" id="s_${s.id}_${i}" placeholder="০" style="width:60px;padding:4px 6px;font-size:13px;border:1.5px solid var(--border);border-radius:6px;background:#ccfbf1;text-align:center;font-family:var(--font-en);" oninput="calcTotal(${s.id})"></td>`
+      : `<td><input type="number" min="0" max="${DHARABAHIK_MAX}" id="d_${s.id}_${i}" placeholder="০" style="width:52px;padding:4px 6px;font-size:13px;border:1.5px solid var(--border);border-radius:6px;background:#fafafa;text-align:center;font-family:var(--font-en);" oninput="calcTotal(${s.id})"></td>
+         <td><input type="number" min="0" max="${SOMOSTIK_MAX}"   id="m_${s.id}_${i}" placeholder="০" style="width:52px;padding:4px 6px;font-size:13px;border:1.5px solid var(--border);border-radius:6px;background:#ede9fe;text-align:center;font-family:var(--font-en);" oninput="calcTotal(${s.id})"></td>`
+    ).join('')}
+    <td id="tot_${s.id}" style="font-weight:700;color:var(--purple);white-space:nowrap;">—</td>
+  </tr>`).join('');
+
+  area.innerHTML=`<div style="overflow-x:auto;margin-top:12px;border-radius:10px;border:1px solid var(--border);">
+    <div style="padding:10px 14px;background:#f5f3ff;font-size:12px;color:#7c3aed;font-weight:700;border-bottom:1px solid var(--border);">
+      💡 সাদা ঘর = ধারাবাহিক (${bn(DHARABAHIK_MAX)}) &nbsp;|&nbsp; বেগুনি ঘর = সামষ্টিক (${bn(SOMOSTIK_MAX)}) &nbsp;|&nbsp; সবুজ ঘর = মোট নম্বর (শিল্পকলা ও স্বাস্থ্য শিক্ষা)
+    </div>
+    <table class="result-table" style="min-width:1200px;">
+      <thead>
+        <tr style="background:linear-gradient(135deg,#1e1b4b,#7c3aed);">
+          <th rowspan="2" style="vertical-align:middle;">রোল</th>
+          <th rowspan="2" style="vertical-align:middle;">নাম</th>
+          ${subjectHeaders}
+          <th rowspan="2" style="vertical-align:middle;">মোট<br>(${bn(GRAND_TOTAL_MAX)})</th>
+        </tr>
+      </thead>
+      <tbody>${studentRows}</tbody>
+    </table></div>`;
+
+  // পুরনো saved data load করো
+  const exam = document.getElementById('res-exam').value;
+  const year = document.getElementById('res-year').value || new Date().getFullYear();
+  const key  = `${cls}_${exam}_${year}`;
+  if (results[key]) {
+    list.forEach(s => {
+      const saved = results[key][s.id];
+      if (!saved) return;
+      SUBJECT_CONFIG.forEach((sc,i) => {
+        if (sc.simple) {
+          const sv = document.getElementById(`s_${s.id}_${i}`);
+          if (sv && saved[i]) { const v=saved[i]; sv.value=Array.isArray(v)?v[1]:v; }
+        } else {
+          const d = document.getElementById(`d_${s.id}_${i}`);
+          const m = document.getElementById(`m_${s.id}_${i}`);
+          if (d && saved[i]) { const v=saved[i]; d.value=Array.isArray(v)?v[0]:0; }
+          if (m && saved[i]) { const v=saved[i]; m.value=Array.isArray(v)?v[1]:v; }
+        }
+      });
+      calcTotal(s.id);
+    });
+  }
+}
+
+
+function calcTotal(id) {
+  let tot=0, allFilled=true;
+  SUBJECT_CONFIG.forEach((sc,i) => {
+    if (sc.simple) {
+      const s=document.getElementById(`s_${id}_${i}`);
+      if (!s) return;
+      if(s.value==='') allFilled=false;
+      else tot += Number(s.value);
+    } else {
+      const d=document.getElementById(`d_${id}_${i}`);
+      const m=document.getElementById(`m_${id}_${i}`);
+      if (!d||!m) return;
+      if(d.value===''||m.value==='') allFilled=false;
+      else tot += Number(d.value) + Number(m.value);
+    }
+  });
+  document.getElementById(`tot_${id}`).textContent = allFilled ? bn(tot) : '—';
+}
+
+function saveResults() {
+  const cls  = document.getElementById('res-class').value;
+  const exam = document.getElementById('res-exam').value;
+  const year = document.getElementById('res-year').value || new Date().getFullYear();
+  const key  = `${cls}_${exam}_${year}`;
+  const list = students.filter(s => s.cls===cls);
+  results[key] = {};
+
+  if (isPP(cls)) {
+    // প্রাক-প্রাথমিক: একটাই ক/খ গ্রেড save করো
+    list.forEach(s => {
+      const el = document.getElementById(`pp_${s.id}`);
+      results[key][s.id] = el ? (el.value || '') : '';
+    });
+  } else {
+    // ক্লাস ১-৫: নম্বর save করো
+    list.forEach(s => {
+      results[key][s.id] = SUBJECT_CONFIG.map((sc,i) => {
+        if (sc.simple) {
+          const sv = document.getElementById(`s_${s.id}_${i}`);
+          return ['simple', sv?(Number(sv.value)||0):0];
+        }
+        const d = document.getElementById(`d_${s.id}_${i}`);
+        const m = document.getElementById(`m_${s.id}_${i}`);
+        return [d?(Number(d.value)||0):0, m?(Number(m.value)||0):0];
+      });
+    });
+  }
+
+  save();
+  const msg=document.getElementById('result-msg');
+  msg.className='msg success'; msg.textContent='✅ রেজাল্ট সফলভাবে সেভ হয়েছে!'; showToast('📝 রেজাল্ট সফলভাবে সেভ হয়েছে!');
+  setTimeout(()=>{msg.className='';msg.textContent='';},3000);
+}
+
+function getGrade(marks, maxMarks) {
+  const pct = maxMarks ? (marks/maxMarks)*100 : marks;
+  if (pct>=80) return {g:'A+',  p:'জিপিএ ৫.০০'};
+  if (pct>=70) return {g:'A',   p:'জিপিএ ৪.০০'};
+  if (pct>=60) return {g:'A-',  p:'জিপিএ ৩.৫০'};
+  if (pct>=50) return {g:'B',   p:'জিপিএ ৩.০০'};
+  if (pct>=40) return {g:'C',   p:'জিপিএ ২.০০'};
+  if (pct>=33) return {g:'D',   p:'জিপিএ ১.০০'};
+  return {g:'F', p:'ফেল'};
+}
+
+// পুরনো format (single number) থেকে নতুন format ([d,m]) তে convert
+function getSubjectMarks(res, i) {
+  const sc = SUBJECT_CONFIG[i];
+  if (!res || res[i]===undefined) return {d:0, m:0, total:0, simple: sc?.simple||false};
+  const v = res[i];
+  if (Array.isArray(v)) {
+    if (v[0]==='simple') return {d:0, m:v[1]||0, total:v[1]||0, simple:true};
+    return {d:v[0]||0, m:v[1]||0, total:(v[0]||0)+(v[1]||0), simple:false};
+  }
+  // পুরনো single number format
+  return {d:0, m:Number(v)||0, total:Number(v)||0, simple:false};
+}
+
+function loadMarksheetStudents() {
+  const cls = document.getElementById('ms-class').value;
+  const sel = document.getElementById('ms-student');
+  sel.innerHTML='<option value="">— শিক্ষার্থী বেছে নিন —</option>';
+  if (!cls) return;
+  students.filter(s=>s.cls===cls).sort((a,b)=>Number(a.roll)-Number(b.roll)).forEach(s=>{
+    sel.innerHTML+=`<option value="${s.id}">রোল ${bn(s.roll)} — ${s.name}</option>`;
+  });
+}
+
+function generateMarksheet() {
+  const cls  = document.getElementById('ms-class').value;
+  const exam = document.getElementById('ms-exam').value;
+  const sid  = document.getElementById('ms-student').value;
+  const year = document.getElementById('ms-year').value || new Date().getFullYear();
+  const area = document.getElementById('marksheet-area');
+  const printBtn = document.getElementById('print-btn-area');
+  printBtn.style.display='none';
+  if (!cls||!sid) { area.innerHTML=''; return; }
+  const student = students.find(s=>s.id==sid);
+  if (!student) { area.innerHTML=''; return; }
+  const key = `${cls}_${exam}_${year}`;
+  const res = results[key]&&results[key][sid];
+  if (!res) {
+    area.innerHTML=`<div class="card"><p style="color:#991b1b;font-size:14px;">❌ "${exam}" (${year}) এর রেজাল্ট এখনো ইনপুট করা হয়নি।</p></div>`;
+    return;
+  }
+
+  // ===== প্রাক-প্রাথমিক মার্কশিট: ক/খ গ্রেড =====
+  if (isPP(cls)) {
+    const grade = typeof res === 'string' ? res : (res[0] || '—');
+    const gradeColor = grade === 'ক' ? '#059669' : grade === 'খ' ? '#dc2626' : '#6b7280';
+    const gradeLabel = PP_GRADE_LABELS[grade] || '—';
+    const rows = `<tr>
+      <td style="text-align:center;font-size:32px;font-weight:800;color:${gradeColor};padding:20px;">${grade}</td>
+      <td style="text-align:center;font-size:18px;color:${gradeColor};font-weight:700;padding:20px;">${gradeLabel}</td>
+    </tr>`;
+    const totalKa  = grade === 'ক' ? 1 : 0;
+    const totalKha = grade === 'খ' ? 1 : 0;
+
+    printBtn.style.display='block';
+    area.innerHTML=`<div class="marksheet" id="ms-print">
+      <div class="marksheet-top">
+        ${schoolName?`<h2>${schoolName}</h2>`:'<h2>বিদ্যালয়ের নাম</h2>'}
+        <h3>প্রাক-প্রাথমিক — ${exam} মূল্যায়ন পত্র</h3>
+        <p>শিক্ষাবর্ষ: ${bn(year)}</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-item wide"><span class="info-label">নাম</span><span class="info-val">${student.name||'—'}</span></div>
+        <div class="info-item"><span class="info-label">শ্রেণি</span><span class="info-val">প্রাক-প্রাথমিক</span></div>
+        ${student.branch?`<div class="info-item"><span class="info-label">শাখা</span><span class="info-val">${student.branch}</span></div>`:''}
+        <div class="info-item"><span class="info-label">রোল নম্বর</span><span class="info-val">${bn(student.roll)}</span></div>
+        <div class="info-item"><span class="info-label">লিঙ্গ</span><span class="info-val">${student.gender||'—'}</span></div>
+        ${student.dob?`<div class="info-item"><span class="info-label">জন্ম তারিখ</span><span class="info-val">${bnDate(student.dob)}</span></div>`:''}
+        ${student.reg?`<div class="info-item wide"><span class="info-label">নিবন্ধন নম্বর</span><span class="info-val">${bn(student.reg)}</span></div>`:''}
+      </div>
+
+      <div style="background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:8px;padding:10px 16px;margin-bottom:14px;font-size:13px;color:#065f46;font-weight:700;">
+        🌱 মূল্যায়ন পদ্ধতি: &nbsp; <span style="font-size:16px;">ক</span> = ভালো &nbsp;&nbsp; <span style="font-size:16px;">খ</span> = উন্নতির প্রয়োজন
+      </div>
+
+      <table class="ms-table">
+        <thead>
+          <tr>
+            <th style="text-align:center;min-width:80px;">গ্রেড</th>
+            <th style="text-align:center;">মন্তব্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+
+      <div class="result-summary" style="margin-top:16px;">
+        <span><b style="color:#059669;">ক (ভালো):</b> ${totalKa ? "✔ হ্যাঁ" : "না"}</span>
+        <span><b style="color:#dc2626;">খ (উন্নতির প্রয়োজন):</b> ${totalKha ? "✔ হ্যাঁ" : "না"}</span>
+      </div>
+
+      <div style="font-size:11px;color:#6b7280;margin-top:8px;padding:8px 12px;background:#f9fafb;border-radius:6px;">
+        📌 প্রাক-প্রাথমিক স্তরে সংখ্যাভিত্তিক নম্বরের পরিবর্তে গুণগত মূল্যায়ন (ক/খ) প্রদান করা হয়।
+      </div>
+
+      <div class="sign-row">
+        <div class="sign-box"><div class="sign-line">শ্রেণি শিক্ষকের স্বাক্ষর</div></div>
+        <div class="sign-box"><div class="sign-line">প্রধান শিক্ষকের স্বাক্ষর</div></div>
+        <div class="sign-box"><div class="sign-line">অভিভাবকের স্বাক্ষর</div></div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // ===== ক্লাস ১-৫ মার্কশিট =====
+  let grandTotal = 0;
+  let anyFail = false;
+  const rows = SUBJECT_CONFIG.map((sc,i)=>{
+    const {d,m,total,simple} = getSubjectMarks(res,i);
+    grandTotal += total;
+    const {g:sg} = getGrade(total, sc.total);
+    if (sg==='F') anyFail=true;
+    if (sc.simple) {
+      return `<tr>
+        <td>${sc.name}</td>
+        <td style="text-align:center;" colspan="2">—</td>
+        <td style="text-align:center;">${bn(sc.total)}</td>
+        <td style="text-align:center;" colspan="2">—</td>
+        <td style="text-align:center;font-weight:700;">${bn(total)}</td>
+        <td style="text-align:center;font-weight:700;color:${sg==='F'?'#dc2626':'#059669'}">${sg}</td>
+      </tr>`;
+    }
+    return `<tr>
+      <td>${sc.name}</td>
+      <td style="text-align:center;">${bn(DHARABAHIK_MAX)}</td>
+      <td style="text-align:center;">${bn(SOMOSTIK_MAX)}</td>
+      <td style="text-align:center;">${bn(sc.total)}</td>
+      <td style="text-align:center;color:#7c3aed;font-weight:600;">${bn(d)}</td>
+      <td style="text-align:center;color:#db2777;font-weight:600;">${bn(m)}</td>
+      <td style="text-align:center;font-weight:700;">${bn(total)}</td>
+      <td style="text-align:center;font-weight:700;color:${sg==='F'?'#dc2626':'#059669'}">${sg}</td>
+    </tr>`;
+  }).join('');
+
+  const avg = grandTotal / SUBJECT_CONFIG.length;
+  const {g, p} = getGrade((grandTotal/GRAND_TOTAL_MAX)*100);
+  const passed = !anyFail;
+
+  // ===== মেধাক্রম (Rank) calculate =====
+  const rankKey = `${cls}_${exam}_${year}`;
+  const classmates = students.filter(s => String(s.cls) === String(cls));
+
+  const classmateScores = classmates.map(s => {
+    const sRes = results[rankKey] && results[rankKey][s.id] !== undefined
+      ? results[rankKey][s.id] : null;
+    if (!sRes) return { id: s.id, total: 0, hasResult: false };
+    let t = 0;
+    SUBJECT_CONFIG.forEach((_, i) => { t += getSubjectMarks(sRes, i).total; });
+    return { id: s.id, total: t, hasResult: true };
+  }).filter(s => s.hasResult).sort((a, b) => b.total - a.total);
+
+  let rank = 1;
+  for (let i = 0; i < classmateScores.length; i++) {
+    if (i > 0 && classmateScores[i].total < classmateScores[i - 1].total) rank = i + 1;
+    if (classmateScores[i].id === student.id) break;
+  }
+  const totalInClass = classmateScores.length;
+  const rankDisplay = totalInClass >= 1
+    ? `<div class="info-item"><span class="info-label">মেধাক্রম</span><span class="info-val" style="color:#166534;font-weight:800;font-size:16px;">🏅 ${bn(rank)} / ${bn(totalInClass)}</span></div>`
+    : '';
+
+  printBtn.style.display='block';
+  area.innerHTML=`<div class="marksheet" id="ms-print">
+    <div class="marksheet-top">
+      ${schoolName?`<h2>${schoolName}</h2>`:'<h2>বিদ্যালয়ের নাম</h2>'}
+      <h3>${exam} — পরীক্ষার ফলাফল</h3>
+      <p>শিক্ষাবর্ষ: ${bn(year)}</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-item wide"><span class="info-label">নাম</span><span class="info-val">${student.name||'—'}</span></div>
+      <div class="info-item"><span class="info-label">শ্রেণি</span><span class="info-val">${student.cls==='0'||student.cls===0?'প্রাক-প্রাথমিক':student.cls==='sishu'?'শিশু (৪+)':({'1':'প্রথম','2':'দ্বিতীয়','3':'তৃতীয়','4':'চতুর্থ','5':'পঞ্চম'}[student.cls]||bn(student.cls))}</span></div>
+      ${student.branch?`<div class="info-item"><span class="info-label">শাখা</span><span class="info-val">${student.branch}</span></div>`:''}
+      <div class="info-item"><span class="info-label">রোল নম্বর</span><span class="info-val">${bn(student.roll)}</span></div>
+      <div class="info-item"><span class="info-label">লিঙ্গ</span><span class="info-val">${student.gender||'—'}</span></div>
+      ${student.dob?`<div class="info-item"><span class="info-label">জন্ম তারিখ</span><span class="info-val">${bnDate(student.dob)}</span></div>`:''}
+      ${student.reg?`<div class="info-item wide"><span class="info-label">নিবন্ধন নম্বর</span><span class="info-val">${bn(student.reg)}</span></div>`:''}
+      ${rankDisplay}
+    </div>
+    <table class="ms-table">
+      <thead>
+        <tr>
+          <th rowspan="2" style="text-align:left;">বিষয়</th>
+          <th colspan="3">পূর্ণমান</th>
+          <th colspan="2">প্রাপ্তমান</th>
+          <th rowspan="2">মোট প্রাপ্ত</th>
+          <th rowspan="2">গ্রেড</th>
+        </tr>
+        <tr>
+          <th style="font-size:10px;">ধারাবাহিক (${bn(DHARABAHIK_MAX)})</th>
+          <th style="font-size:10px;">সামষ্টিক (${bn(SOMOSTIK_MAX)})</th>
+          <th style="font-size:10px;">মোট (${bn(TOTAL_MAX)})</th>
+          <th style="font-size:10px;">ধারাবাহিক</th>
+          <th style="font-size:10px;">সামষ্টিক</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows}
+        <tr class="total-row">
+          <td>মোট</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">${bn(GRAND_TOTAL_MAX)}</td>
+          <td colspan="2" style="text-align:center;">—</td>
+          <td style="text-align:center;">${bn(grandTotal)}</td>
+          <td style="text-align:center;">${g}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="result-summary">
+      <span><b>মোট প্রাপ্ত নম্বর:</b> ${bn(grandTotal)} / ${bn(GRAND_TOTAL_MAX)}</span>
+      <span><b>গড় নম্বর:</b> ${bn(avg.toFixed(2))}</span>
+      <span><b>গ্রেড পয়েন্ট:</b> ${bn(p)}</span>
+      ${totalInClass >= 1 ? `<span><b>মেধাক্রম:</b> <span style="color:#166634;font-weight:800;">🏅 ${bn(rank)} / ${bn(totalInClass)}</span></span>` : ''}
+      <span><b>ফলাফল:</b> <span style="color:${passed?'#065f46':'#991b1b'};font-weight:700;">${passed?'✅ কৃতকার্য':'❌ অকৃতকার্য'}</span></span>
+    </div>
+    <div style="font-size:11px;color:#6b7280;margin-top:8px;padding:8px 12px;background:#f9fafb;border-radius:6px;">
+      📌 বাংলা, ইংরেজি, গণিত, বিজ্ঞান, বাংলাদেশ ও বিশ্বপরিচয়, ধর্মশিক্ষা: ধারাবাহিক (${bn(DHARABAHIK_MAX)}) + সামষ্টিক (${bn(SOMOSTIK_MAX)}) = ১০০ &nbsp;|&nbsp; শরীরিক ও মানসিক স্বাস্থ্য শিক্ষা ও শিল্পকলা: মোট ৫০ নম্বর
+    </div>
+    <div class="sign-row">
+      <div class="sign-box"><div class="sign-line">শ্রেণি শিক্ষকের স্বাক্ষর</div></div>
+      <div class="sign-box"><div class="sign-line">প্রধান শিক্ষকের স্বাক্ষর</div></div>
+      <div class="sign-box"><div class="sign-line">অভিভাবকের স্বাক্ষর</div></div>
+    </div>
+  </div>`;
+}
+
+
+
+// ===== TOAST NOTIFICATION SYSTEM =====
+function showToast(msg, type='success', duration=3200) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.style.position = 'relative';
+  toast.style.overflow = 'hidden';
+  toast.innerHTML = `
+    <span class="toast-icon">${icons[type]||'✅'}</span>
+    <span class="toast-msg">${msg}</span>
+    <button class="toast-close" onclick="this.closest('.toast').remove()">✕</button>
+    <div class="toast-bar"></div>
+  `;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('fade-out');
+    setTimeout(() => toast.remove(), 350);
+  }, duration);
+}
+
+// ===== EXCEL DOWNLOAD FIX: BOM + proper encoding =====
+function downloadCSV(filename, rows) {
+  // প্রতিটি cell কে properly escape করো
+  const escape = val => {
+    const s = String(val === null || val === undefined ? '' : val);
+    // যদি comma, quote বা newline থাকে তাহলে quote দিয়ে wrap করো
+    if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  };
+  const csvContent = rows.map(r => r.map(escape).join(',')).join('\r\n');
+  // UTF-8 BOM যোগ করলে Excel বাংলা সঠিকভাবে দেখায়
+  const BOM = '\uFEFF';
+  const blob = new Blob([BOM + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadStudentsCSV() {
+  const fc = document.getElementById('filter-class').value;
+  const q  = document.getElementById('search').value.trim().toLowerCase();
+  // Google Sheet থেকে load না হলে আগে load করো
+  if (!students || students.length === 0) {
+    alert('⚠️ ডেটা লোড হয়নি। পেজ রিফ্রেশ করুন বা Google Sheet সংযোগ যাচাই করুন।');
+    return;
+  }
+  let list = [...students];
+  if (fc) list = list.filter(s=>s.cls===fc);
+  if (q)  list = list.filter(s=>s.name.toLowerCase().includes(q)||s.roll.includes(q));
+  list.sort((a,b)=>Number(a.roll)-Number(b.roll));
+  if (!list.length) { alert('❌ কোনো শিক্ষার্থী পাওয়া যায়নি! ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।'); return; }
+  const header = ['রোল নম্বর','নাম','ক্লাস','শাখা','লিঙ্গ','ধর্ম','বিশেষ চাহিদা সম্পন্ন','জন্ম তারিখ','নিবন্ধন নম্বর','পিতার নাম','পিতার NID','মাতার নাম','মাতার NID','মোবাইল','ভর্তির বছর','ঠিকানা','ভর্তির তারিখ'];
+  const rows = [header,...list.map(s=>[s.roll,s.name,clsLabel(s.cls),s.branch||'',s.gender||'',s.religion||'',s.special||'না',s.dob||'',s.reg||'',s.father||'',s.fatherNid||'',s.mother||'',s.motherNid||'',s.phone||'',s.year||'',s.address||'',s.date||''])];
+  downloadCSV('শিক্ষার্থী_তালিকা_'+(fc?fc==='0'?'প্রাক_প্রাথমিক':'ক্লাস_'+fc:'সকল_ক্লাস')+'.csv', rows); showToast('⬇️ Excel ফাইল ডাউনলোড শুরু হয়েছে!');
+}
+
+function downloadResultCSV() {
+  const cls  = document.getElementById('res-class').value;
+  const exam = document.getElementById('res-exam').value;
+  const year = document.getElementById('res-year').value||new Date().getFullYear();
+  const key  = cls+'_'+exam+'_'+year;
+  if (!cls) { alert('প্রথমে শ্রেণি বেছে নিন!'); return; }
+  const list = students.filter(s=>s.cls===cls).sort((a,b)=>Number(a.roll)-Number(b.roll));
+  if (!list.length) { alert('এই ক্লাসে কোনো শিক্ষার্থী নেই!'); return; }
+
+  // Header: রোল, নাম, প্রতিটি subject (simple হলে ১ কলাম, না হলে ২ কলাম), মোট, গড়, গ্রেড, ফলাফল
+  const subjectCols = SUBJECT_CONFIG.flatMap(sc=> sc.simple ? [`${sc.name} (মোট/${sc.total})`] : [`${sc.name} (ধারাবাহিক/${DHARABAHIK_MAX})`,`${sc.name} (সামষ্টিক/${SOMOSTIK_MAX})`]);
+  const header = ['রোল নম্বর','নাম',...subjectCols,'মোট নম্বর','গড় নম্বর','গ্রেড','ফলাফল'];
+  const rows   = [header];
+  list.forEach(s=>{
+    const res=results[key]&&results[key][s.id];
+    if (res) {
+      let total=0;
+      const markCols = SUBJECT_CONFIG.flatMap((sc,i)=>{ const {d,m,total:t}=getSubjectMarks(res,i); total+=t; return sc.simple?[t]:[d,m]; });
+      const avg=(total/SUBJECT_CONFIG.length).toFixed(2); const {g}=getGrade((total/GRAND_TOTAL_MAX)*100);
+      rows.push([s.roll,s.name,...markCols,total,avg,g,g==='F'?'অকৃতকার্য':'কৃতকার্য']);
+    } else { rows.push([s.roll,s.name,...SUBJECT_CONFIG.flatMap(sc=>sc.simple?['']: ['','']), '','','','']); }
+  });
+  downloadCSV('রেজাল্ট_শিট_ক্লাস'+cls+'_'+exam+'_'+year+'.csv',rows); showToast('⬇️ রেজাল্ট শিট ডাউনলোড শুরু হয়েছে!');
+}
+
+if (!currentUser) {
+  // লগইন না থাকলে শুধু school name init করো
+}
+
+
+/* ===== CLASS PROMOTION ===== */
+
+function savePromo() {
+  localStorage.setItem('sms_promo_history', JSON.stringify(promotionHistory));
+  // cloud save
+  cloudSave();
+}
+
+function deletePromoHistory(i) {
+  if (!confirm('এই প্রমোশন ইতিহাস মুছে ফেলবেন? (শিক্ষার্থীরা আগের ক্লাসে ফিরে যাবে না, শুধু রেকর্ড মুছবে)')) return;
+  promotionHistory.splice(i, 1);
+  savePromo();
+  renderPromoHistory();
+  showToast('🗑️ প্রমোশন ইতিহাস মুছে ফেলা হয়েছে!', 'info');
+}
+
+function undoPromotion(i) {
+  const h = promotionHistory[i];
+  if (!h) return;
+  const count = h.students ? h.students.length : h.count;
+  if (!confirm(`"${clsLabel(h.fromCls)}" থেকে "${h.toCls==='graduated'?'গ্র্যাজুয়েট':clsLabel(h.toCls)}"-এ করা প্রমোশন বাতিল করবেন?\n${bn(count)} জন শিক্ষার্থী আগের ক্লাসে ফিরে যাবে।`)) return;
+
+  // শিক্ষার্থীদের আগের ক্লাসে ফিরিয়ে দাও
+  const studentIds = h.students ? h.students.map(s => s.name) : [];
+  let undoneCount = 0;
+
+  students = students.map(s => {
+    // graduated বা promoted student কে চেনার জন্য name ও from class মিলাই
+    const wasPromoted = h.students && h.students.find(ps => ps.name === s.name && (
+      s.cls === h.toCls || (h.toCls === 'graduated' && s.cls === 'graduated')
+    ));
+    if (!wasPromoted) return s;
+    undoneCount++;
+    // আগের রোল ফিরিয়ে দাও
+    return {
+      ...s,
+      cls: h.fromCls,
+      roll: wasPromoted.roll || s.roll,
+      graduatedYear: undefined
+    };
+  });
+
+  save();
+
+  // History থেকে এই record মুছো
+  promotionHistory.splice(i, 1);
+  savePromo();
+  renderPromoHistory();
+  updateDashboard();
+  loadPromoStudents();
+  showToast(`↩️ ${bn(undoneCount)} জন শিক্ষার্থীর প্রমোশন বাতিল হয়েছে!`, 'info');
+}
+
+function loadPromoStudents() {
+  const cls  = document.getElementById('promo-class').value;
+  const area = document.getElementById('promo-area');
+  const btns = document.getElementById('promo-action-btns');
+  const msg  = document.getElementById('promo-msg');
+  msg.className=''; msg.textContent='';
+  if (!cls) {
+    area.innerHTML='<p style="color:#c4b5fd;font-size:14px;padding:24px 0;text-align:center;">⬆️ প্রথমে শ্রেণি বেছে নিন</p>';
+    btns.style.display='none'; return;
+  }
+  const list = students.filter(s => s.cls===cls && s.cls!=='graduated').sort((a,b)=>Number(a.roll)-Number(b.roll));
+  if (!list.length) {
+    area.innerHTML='<p style="color:#c4b5fd;font-size:14px;padding:24px 0;text-align:center;">এই ক্লাসে কোনো শিক্ষার্থী নেই</p>';
+    btns.style.display='none'; return;
+  }
+  btns.style.display='flex';
+  const nextCls = cls === 'sishu' ? 0 : Number(cls)+1;
+  const isGrad  = cls==='5';
+  const nextLbl = isGrad ? '🎓 গ্র্যাজুয়েট (বিদায়)' : clsLabel(String(nextCls));
+  area.innerHTML=`
+    <div style="background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#065f46;font-weight:600;">
+      📋 মোট <b>${bn(list.length)}</b> জন ${clsLabel(cls)}-এ আছেন।
+      ${isGrad
+        ? ' প্রমোট করলে তারা <b>গ্র্যাজুয়েট</b> হবেন — রেকর্ডে থাকবে কিন্তু সক্রিয় তালিকায় থাকবে না।'
+        : ` প্রমোট করলে তারা <b>${nextLbl}</b>-এ যাবেন।`}
+      <br><span style="color:#059669;font-size:12px;">💡 নতুন রোল ও শাখা সরাসরি ঘরে লিখে পরিবর্তন করা যাবে।</span>
+    </div>
+    <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+    <table class="promo-table" style="width:100%;border-collapse:collapse;font-size:13px;min-width:680px;">
+      <thead><tr style="background:linear-gradient(135deg,#166534,#16a34a);">
+        <th style="color:#fff;padding:12px 14px;text-align:center;width:44px;"><input type="checkbox" id="chk-all-promo" onchange="syncAllChk(this)" title="সবাই বাছাই" checked></th>
+        <th style="color:#fff;padding:12px 14px;text-align:left;min-width:60px;">বর্তমান রোল</th>
+        <th style="color:#fff;padding:12px 14px;text-align:left;">নাম</th>
+        <th style="color:#fff;padding:12px 14px;text-align:center;min-width:110px;">নতুন রোল ✏️</th>
+        <th style="color:#fff;padding:12px 14px;text-align:center;min-width:110px;">নতুন শাখা ✏️</th>
+        <th style="color:#fff;padding:12px 14px;text-align:center;min-width:120px;">🔁 পুনরাবৃত্তি</th>
+        <th style="color:#fff;padding:12px 14px;text-align:left;">${isGrad ? 'অবস্থা' : 'পরবর্তী শ্রেণি'}</th>
+      </tr></thead>
+      <tbody>
+        ${list.map(s=>`<tr>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;">
+            <input type="checkbox" class="promo-chk" data-id="${s.id}" checked>
+          </td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;font-weight:700;color:#166534;">${bn(s.roll)}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;font-weight:600;text-align:left;">${s.name||'—'}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;">
+            <input type="text" class="promo-new-roll" data-id="${s.id}" value="${s.roll}"
+              style="width:80px;padding:6px 10px;border:1.5px solid #bbf7d0;border-radius:8px;font-size:13px;font-weight:700;text-align:center;font-family:var(--font-bn);color:#166534;background:#f0fdf4;"
+              placeholder="নতুন রোল">
+          </td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;">
+            <input type="text" class="promo-new-branch" data-id="${s.id}" value="${s.branch||''}"
+              lang="bn" spellcheck="false"
+              style="width:90px;padding:6px 10px;border:1.5px solid #6ee7b7;border-radius:8px;font-size:13px;font-weight:600;text-align:center;font-family:var(--font-bn);color:#15803d;background:#f0fdfa;"
+              placeholder="শাখা">
+          </td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:700;color:#dc2626;">
+              <input type="checkbox" class="promo-repeater-chk" data-id="${s.id}" ${s.repeater?'checked':''}>
+              🔁 রিপিটার
+            </label>
+          </td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;">
+            ${isGrad
+              ? '<span class="badge promo-badge-graduate">🎓 গ্র্যাজুয়েট</span>'
+              : `<span class="badge badge-${nextCls}">${clsLabel(String(nextCls))}</span>`}
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  renderPromoHistory();
+}
+
+
+function selectAllPromo(val) {
+  document.querySelectorAll('.promo-chk').forEach(c => c.checked = val);
+  const masterChk = document.getElementById('chk-all-promo');
+  if (masterChk) masterChk.checked = val;
+}
+
+function syncAllChk(masterChkbox) {
+  document.querySelectorAll('.promo-chk').forEach(c => c.checked = masterChkbox.checked);
+}
+
+function promoteSelected() {
+  const cls   = document.getElementById('promo-class').value;
+  const year  = document.getElementById('promo-year').value.trim() || new Date().getFullYear();
+  const msg   = document.getElementById('promo-msg');
+  if (!cls) { msg.className='msg error'; msg.textContent='❌ শ্রেণি বেছে নিন।'; return; }
+
+  const checked = [...document.querySelectorAll('.promo-chk:checked')].map(c=>Number(c.dataset.id));
+  if (!checked.length) { msg.className='msg error'; msg.textContent='❌ অন্তত একজন শিক্ষার্থী বাছাই করুন।'; return; }
+
+  // নতুন রোল ও শাখা collect করো
+  const newRolls = {};
+  const newBranches = {};
+  const repeaterIds = new Set();
+  document.querySelectorAll('.promo-new-roll').forEach(inp => {
+    newRolls[Number(inp.dataset.id)] = inp.value.trim();
+  });
+  document.querySelectorAll('.promo-new-branch').forEach(inp => {
+    newBranches[Number(inp.dataset.id)] = inp.value.trim();
+  });
+  document.querySelectorAll('.promo-repeater-chk:checked').forEach(chk => {
+    repeaterIds.add(Number(chk.dataset.id));
+  });
+
+  const isGrad  = cls==='5';
+  const nextCls = cls === 'sishu' ? '0' : String(Number(cls)+1);
+  const promoted = [];
+  const repeaters = [];
+
+  students = students.map(s => {
+    if (!checked.includes(s.id)) return s;
+    const newRoll   = newRolls[s.id]   || s.roll;
+    const newBranch = newBranches[s.id] !== undefined ? newBranches[s.id] : (s.branch || '');
+    const isRepeater = repeaterIds.has(s.id);
+    if (isRepeater) {
+      repeaters.push({name:s.name, roll:s.roll, newRoll, from:s.cls});
+      return {...s, roll: newRoll, branch: newBranch, repeater: true};
+    }
+    promoted.push({name:s.name, roll:s.roll, newRoll, from:s.cls});
+    if (isGrad) return {...s, cls:'graduated', graduatedYear: year, roll: newRoll, branch: newBranch, repeater: false};
+    return {...s, cls: nextCls, roll: newRoll, branch: newBranch, repeater: false};
+  });
+
+  save();
+
+  // Save history
+  promotionHistory.unshift({
+    date: new Date().toLocaleDateString('bn-BD'),
+    year,
+    fromCls: cls,
+    toCls: isGrad ? 'graduated' : nextCls,
+    count: promoted.length,
+    students: promoted
+  });
+  savePromo();
+
+  const nextLbl = isGrad ? 'গ্র্যাজুয়েট' : clsLabel(nextCls);
+  msg.className='msg success';
+  msg.textContent=`✅ ${bn(promoted.length)} জন শিক্ষার্থীকে ${nextLbl}-এ প্রমোট করা হয়েছে!${repeaters.length ? ` 🔁 ${bn(repeaters.length)} জন রিপিটার হিসেবে একই শ্রেণিতে রয়েছে।` : ''} (শিক্ষাবর্ষ: ${bn(year)})`;
+  showToast(`🎓 ${bn(promoted.length)} জন প্রমোট${repeaters.length ? `, 🔁 ${bn(repeaters.length)} জন রিপিটার` : ''}!`);
+  updateDashboard();
+  loadPromoStudents();
+  renderPromoHistory();
+  setTimeout(()=>{msg.className='';msg.textContent='';},5000);
+}
+
+function renderPromoHistory() {
+  const area = document.getElementById('promo-history-area');
+  if (!promotionHistory.length) {
+    area.innerHTML='<p style="color:#c4b5fd;font-size:14px;padding:16px 0;text-align:center;">কোনো প্রমোশন ইতিহাস নেই</p>';
+    return;
+  }
+  area.innerHTML=`<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:500px;">
+      <thead><tr style="background:linear-gradient(135deg,var(--teal),var(--green));">
+        <th style="color:#fff;padding:11px 14px;text-align:left;">তারিখ</th>
+        <th style="color:#fff;padding:11px 14px;text-align:left;">শিক্ষাবর্ষ</th>
+        <th style="color:#fff;padding:11px 14px;text-align:left;">পূর্ববর্তী ক্লাস</th>
+        <th style="color:#fff;padding:11px 14px;text-align:left;">পরবর্তী ক্লাস</th>
+        <th style="color:#fff;padding:11px 14px;text-align:center;">শিক্ষার্থী সংখ্যা</th>
+        <th style="color:#fff;padding:11px 14px;text-align:center;">অ্যাকশন</th>
+      </tr></thead>
+      <tbody>
+        ${promotionHistory.map((h,i)=>`<tr>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;">${h.date}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;font-weight:700;">${bn(h.year)}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;"><span class="badge badge-${h.fromCls}">${clsLabel(h.fromCls)}</span></td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;">
+            ${h.toCls==='graduated'
+              ? '<span class="badge promo-badge-graduate">🎓 গ্র্যাজুয়েট</span>'
+              : `<span class="badge badge-${h.toCls}">${clsLabel(h.toCls)}</span>`}
+          </td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;font-weight:700;color:var(--purple);">${bn(h.count)} জন</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #f3f4f6;text-align:center;">
+            <button class="btn-danger-sm" onclick="deletePromoHistory(${i})" style="margin-right:6px;">🗑️ মুছুন</button>
+            <button onclick="undoPromotion(${i})" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:700;font-family:var(--font-bn);">↩️ বাতিল</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>`;
+}
+
+
+// প্রতিটি rule: [pattern, বাংলা_ব্যঞ্জন_বা_স্বর]
+// দীর্ঘ pattern আগে রাখা হয়েছে
+const CONS = [
+  ['kkh','ক্ষ'],['NGg','ঙ্গ'],['NGk','ঙ্ক'],
+  ['chh','ছ'],['ksh','ক্ষ'],
+  ['kh','খ'],['gh','ঘ'],['ng','ঙ'],
+  ['ch','চ'],['jh','ঝ'],
+  ['Th','ঠ'],['Dh','ঢ'],
+  ['th','থ'],['dh','ধ'],
+  ['ph','ফ'],['bh','ভ'],
+  ['sh','শ'],['Sh','ষ'],['kh','খ'],
+  ['rr','ড়'],['Rr','ড়'],['dr','ড্র'],['pr','প্র'],['tr','ত্র'],['gr','গ্র'],['br','ব্র'],['kr','ক্র'],['fr','ফ্র'],['shr','শ্র'],
+  ['k','ক'],['g','গ'],['G','গ'],
+  ['c','ক'],['j','জ'],['J','জ'],
+  ['T','ট'],['D','ড'],['N','ণ'],
+  ['t','ত'],['d','দ'],['n','ন'],
+  ['p','প'],['f','ফ'],
+  ['b','ব'],['B','ব'],['m','ম'],
+  ['z','য'],['Z','য'],['r','র'],['R','র'],['l','ল'],['L','ল'],
+  ['s','স'],['S','ষ'],['h','হ'],
+  ['y','য'],['Y','য'],
+  ['v','ভ'],['w','ও'],
+  ['q','ক'],['x','ক্স'],
+];
+
+const VOWELS = [
+  ['aa','আ'],['AA','আ'],['ii','ঈ'],['uu','ঊ'],['OI','ঐ'],['OU','ঔ'],['oi','ঐ'],['ou','ঔ'],
+  ['a','আ'],['A','আ'],['i','ই'],['I','ই'],
+  ['u','উ'],['U','উ'],
+  ['e','এ'],['E','এ'],
+  ['o','ও'],['O','ও'],
+];
+
+// স্বরচিহ্ন (মাত্রা) — ব্যঞ্জনের পরে বসে
+
+
+
+// ============================================================
+// User Code — export/import for multi-device login
+// ============================================================
+
+function generateUserCode() {
+  const users = getUsers();
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(users))));
+  const inp = document.getElementById('export-user-code');
+  if (inp) inp.value = code;
+  const msg = document.getElementById('export-code-msg');
+  if (msg) { msg.style.display='block'; msg.style.color='#166534'; msg.textContent='✅ Code তৈরি হয়েছে! Copy করে অন্য device এর login page এ দিন।'; }
+}
+
+function copyUserCode() {
+  const inp = document.getElementById('export-user-code');
+  if (!inp || !inp.value) { generateUserCode(); return; }
+  navigator.clipboard.writeText(inp.value).then(() => {
+    const msg = document.getElementById('export-code-msg');
+    if (msg) { msg.style.display='block'; msg.style.color='#166534'; msg.textContent='📋 Code clipboard এ copy হয়েছে!'; }
+  }).catch(() => { inp.select(); document.execCommand('copy'); });
+}
+
+function loadUserCode() {
+  const inp  = document.getElementById('user-code-input');
+  const msg  = document.getElementById('user-code-msg');
+  const code = inp ? inp.value.trim() : '';
+  if (!code) {
+    msg.style.display='block'; msg.style.color='#dc2626'; msg.textContent='❌ আগে Code লিখুন।'; return;
+  }
+  try {
+    const decoded = JSON.parse(decodeURIComponent(escape(atob(code))));
+    if (!Array.isArray(decoded) || decoded.length === 0) throw new Error('invalid');
+    const existing = getUsers();
+    const merged = [...decoded];
+    existing.forEach(lu => {
+      if (!merged.find(u => u.username === lu.username)) merged.push(lu);
+    });
+    localStorage.setItem('sms_users', JSON.stringify(merged));
+    msg.style.display='block'; msg.style.color='#16a34a';
+    msg.textContent = `✅ ${decoded.length} জন user লোড হয়েছে! এখন username ও password দিয়ে login করুন।`;
+    if (inp) inp.value = '';
+  } catch(e) {
+    msg.style.display='block'; msg.style.color='#dc2626'; msg.textContent='❌ Code টি সঠিক নয়। Admin এর কাছ থেকে নতুন code নিন।';
+  }
+}
+
+// ============================================================
+// IPEMIS — Manual Input System
+// ============================================================
+
+const IPEMIS_CLASSES = [
+  { cls: 'sishu', label: 'শিশু শ্রেণি (৪+)' },
+  { cls: '0', label: 'প্রাক-প্রাথমিক' },
+  { cls: '1', label: '১ম শ্রেণি' },
+  { cls: '2', label: '২য় শ্রেণি' },
+  { cls: '3', label: '৩য় শ্রেণি' },
+  { cls: '4', label: '৪র্থ শ্রেণি' },
+  { cls: '5', label: '৫ম শ্রেণি' },
+];
+
+// ipemisData: { "2025": { "0": {b:12, g:10}, "1": {...}, ... }, "2026": {...} }
+let ipemisData = {};
+
+function initIPEMISYears() {
+  const sel = document.getElementById('ipemis-year');
+  if (!sel) return;
+  const cur = new Date().getFullYear();
+  const years = [];
+  for (let y = cur; y >= cur - 5; y--) years.push(y);
+  sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+
+  // Load saved data
+  try {
+    ipemisData = JSON.parse(localStorage.getItem('sms_ipemis') || '{}');
+  } catch(e) { ipemisData = {}; }
+}
+
+function ipemisGetYear() {
+  const sel = document.getElementById('ipemis-year');
+  return sel ? sel.value : String(new Date().getFullYear());
+}
+
+function ipemisSave() {
+  localStorage.setItem('sms_ipemis', JSON.stringify(ipemisData));
+}
+
+function ipemisYearChanged() {
+  renderIPEMIS();
+}
+
+// Load counts from student list into inputs (user can then edit)
+function ipemisLoadFromStudents() {
+  const year = ipemisGetYear();
+  if (!ipemisData[year]) ipemisData[year] = {};
+
+  const allActive = students.filter(s => !s.left);
+  IPEMIS_CLASSES.forEach(({ cls }) => {
+    const grp = allActive.filter(s => String(s.cls) === cls);
+    const boys  = grp.filter(s => s.gender === 'ছেলে').length;
+    const girls = grp.filter(s => s.gender === 'মেয়ে').length;
+    ipemisData[year][cls] = { b: boys, g: girls };
+  });
+  ipemisSave();
+  renderIPEMIS();
+  showToast('✅ শিক্ষার্থী তালিকা থেকে সংখ্যা আনা হয়েছে। এখন প্রয়োজনে পরিবর্তন করুন।', 'success');
+}
+
+function ipemisOnInput(cls, field) {
+  const year = ipemisGetYear();
+  if (!ipemisData[year]) ipemisData[year] = {};
+  if (!ipemisData[year][cls]) ipemisData[year][cls] = { b: 0, g: 0 };
+
+  const bEl = document.getElementById(`ip-b-${cls}`);
+  const gEl = document.getElementById(`ip-g-${cls}`);
+  const tEl = document.getElementById(`ip-t-${cls}`);
+
+  const b = parseInt(bEl ? bEl.value : 0) || 0;
+  const g = parseInt(gEl ? gEl.value : 0) || 0;
+
+  ipemisData[year][cls] = { b, g };
+  if (tEl) tEl.textContent = bn(b + g);
+
+  ipemisSave();
+  ipemisUpdateTotals();
+}
+
+function ipemisUpdateTotals() {
+  const year = ipemisGetYear();
+  const yearData = ipemisData[year] || {};
+  let totalB = 0, totalG = 0;
+
+  IPEMIS_CLASSES.forEach(({ cls }) => {
+    const d = yearData[cls] || { b: 0, g: 0 };
+    totalB += d.b; totalG += d.g;
+  });
+
+  const grand = totalB + totalG;
+  const setEl = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = bn(v); };
+  setEl('ipemis-foot-boys',  totalB);
+  setEl('ipemis-foot-girls', totalG);
+  setEl('ipemis-foot-total', grand);
+  setEl('ipemis-total', grand);
+  setEl('ipemis-boys',  totalB);
+  setEl('ipemis-girls', totalG);
+}
+
+function renderIPEMIS() {
+  const year = ipemisGetYear();
+  const yearData = ipemisData[year] || {};
+
+  // School name
+  const sName = localStorage.getItem('schoolName') || localStorage.getItem('sms_school') || '—';
+  const el1 = document.getElementById('ipemis-school-name');
+  if (el1) el1.textContent = sName;
+  const el2 = document.getElementById('iph-school');
+  if (el2) el2.textContent = sName;
+  const el3 = document.getElementById('iph-year');
+  if (el3) el3.textContent = `শিক্ষাবর্ষ: ${year}`;
+
+  // Build editable table rows
+  const tbody = document.getElementById('ipemis-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = IPEMIS_CLASSES.map(({ cls, label }, i) => {
+    const d = yearData[cls] || { b: 0, g: 0 };
+    const total = d.b + d.g;
+    const bg = i % 2 === 0 ? '#fff' : '#f9fafb';
+    return `
+      <tr style="border-bottom:1px solid var(--border); background:${bg};">
+        <td style="padding:11px 18px; font-weight:700; color:var(--text); font-size:14px;">${label}</td>
+        <td style="padding:8px 12px; text-align:center;">
+          <input id="ip-b-${cls}" type="number" min="0" value="${d.b}"
+            oninput="ipemisOnInput('${cls}','b')"
+            style="width:80px; padding:7px 10px; border:2px solid #93c5fd; border-radius:8px; font-size:15px; font-weight:700; text-align:center; font-family:var(--font-en); color:#1d4ed8; background:#eff6ff; outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='#3b82f6'"
+            onblur="this.style.borderColor='#93c5fd'">
+        </td>
+        <td style="padding:8px 12px; text-align:center;">
+          <input id="ip-g-${cls}" type="number" min="0" value="${d.g}"
+            oninput="ipemisOnInput('${cls}','g')"
+            style="width:80px; padding:7px 10px; border:2px solid #f9a8d4; border-radius:8px; font-size:15px; font-weight:700; text-align:center; font-family:var(--font-en); color:#be185d; background:#fdf2f8; outline:none; transition:border-color .2s;"
+            onfocus="this.style.borderColor='#ec4899'"
+            onblur="this.style.borderColor='#f9a8d4'">
+        </td>
+        <td style="padding:11px 18px; text-align:center; font-weight:800; font-size:16px; font-family:var(--font-en); color:var(--text);" id="ip-t-${cls}">${bn(total)}</td>
+      </tr>`;
+  }).join('');
+
+  ipemisUpdateTotals();
+}
+
+function printIPEMIS() {
+  // Print এ input value গুলো দেখাতে হবে — print-friendly td দিয়ে replace করি
+  const year = ipemisGetYear();
+  const yearData = ipemisData[year] || {};
+  const sName = localStorage.getItem('schoolName') || localStorage.getItem('sms_school') || '—';
+
+  const win = window.open('', '_blank', 'width=700,height=600');
+  let totalB = 0, totalG = 0;
+  const rows = IPEMIS_CLASSES.map(({ cls, label }) => {
+    const d = yearData[cls] || { b: 0, g: 0 };
+    totalB += d.b; totalG += d.g;
+    return `<tr>
+      <td style="padding:10px 14px; border:1px solid #ddd; font-weight:600;">${label}</td>
+      <td style="padding:10px 14px; border:1px solid #ddd; text-align:center; font-weight:700; color:#1d4ed8;">${d.b}</td>
+      <td style="padding:10px 14px; border:1px solid #ddd; text-align:center; font-weight:700; color:#be185d;">${d.g}</td>
+      <td style="padding:10px 14px; border:1px solid #ddd; text-align:center; font-weight:800;">${d.b + d.g}</td>
+    </tr>`;
+  }).join('');
+
+  win.document.write(`<!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <style>
+      body { font-family: 'Hind Siliguri', sans-serif; padding: 30px; color: #111; }
+      h2 { text-align:center; margin-bottom:4px; }
+      .sub { text-align:center; color:#555; font-size:13px; margin-bottom:20px; }
+      table { width:100%; border-collapse:collapse; font-size:14px; }
+      th { background:#1a3a6e; color:#fff; padding:11px 14px; }
+      th:first-child { text-align:left; }
+      th:not(:first-child) { text-align:center; }
+      tfoot td { background:#1a56db; color:#fff; font-weight:800; padding:11px 14px; text-align:center; }
+      tfoot td:first-child { text-align:left; }
+      tr:nth-child(even) td { background:#f5f5f5; }
+      @media print { body { padding:10px; } }
+    </style>
+  </head><body>
+    <h2>শ্রেণিভিত্তিক শিক্ষার্থী সংখ্যা (IPEMIS)</h2>
+    <div class="sub">${sName} | শিক্ষাবর্ষ: ${year}</div>
+    <table>
+      <thead><tr><th>শ্রেণি</th><th>👦 ছাত্র</th><th>👧 ছাত্রী</th><th>মোট</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td>সর্বমোট</td><td>${totalB}</td><td>${totalG}</td><td>${totalB+totalG}</td></tr></tfoot>
+    </table>
+    <script>window.onload=()=>{window.print();}<\/script>
+  </body></html>`);
+  win.document.close();
+}
+
+function downloadIPEMIS() {
+  const year = ipemisGetYear();
+  const yearData = ipemisData[year] || {};
+  const sName = localStorage.getItem('schoolName') || localStorage.getItem('sms_school') || 'বিদ্যালয়';
+
+  let totalB = 0, totalG = 0;
+  const rows = IPEMIS_CLASSES.map(({ cls, label }) => {
+    const d = yearData[cls] || { b: 0, g: 0 };
+    totalB += d.b; totalG += d.g;
+    return [label, d.b, d.g, d.b + d.g];
+  });
+  rows.push(['সর্বমোট', totalB, totalG, totalB + totalG]);
+
+  const header = ['শ্রেণি', 'ছাত্র (ছেলে)', 'ছাত্রী (মেয়ে)', 'মোট'];
+  const info   = [`IPEMIS শিক্ষার্থী সংখ্যা — ${sName} — শিক্ষাবর্ষ: ${year}`];
+  const csv = [info, header, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `IPEMIS_${sName}_${year}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+
+// ============================================================
+// IPEMIS SUB-TAB SWITCHING
+// ============================================================
+function showIPEMISTab(n) {
+  const p2 = document.getElementById('ipemis-panel-2');
+  if (p2) p2.style.display = '';
+  if (n===2) { initBVYears(); renderBidyaloy(); }
+}
+
+// ============================================================
+// BIDYALOY DATA — বিদ্যালয় ছাত্র/ছাত্রীদের তথ্য
+// ============================================================
+// Rows: শিশু_ক, শিশু_খ, 1, 2, 3, 4, 5
+// Fields: b (বালক), g (বালিকা), muslim, hindu, sp_b, sp_g
+
+const BV_ROWS = [
+  { key: 'sishu', label: 'শিশু শ্রেণি (৪+)', isSishu: true },
+  { key: '0',     label: 'প্রাক-প্রাথমিক', isShishu: true },
+  { key: '1',     label: '১ম' },
+  { key: '2',     label: '২য়' },
+  { key: '3',     label: '৩য়' },
+  { key: '4',     label: '৪র্থ' },
+  { key: '5',     label: '৫ম' },
+];
+
+let bidyaloyData = {};
+
+function initBVYears() {
+  const sel = document.getElementById('bv-year');
+  if (!sel) return;
+  const cur = new Date().getFullYear();
+  const years = [];
+  for (let y = cur; y >= cur - 5; y--) years.push(y);
+  if (!sel.options.length || sel.options.length < 5) {
+    sel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+  }
+  try { bidyaloyData = JSON.parse(localStorage.getItem('sms_bidyaloy') || '{}'); } catch(e) { bidyaloyData = {}; }
+  const sNameEl = document.getElementById('bv-school-name');
+  if (sNameEl) sNameEl.textContent = schoolName || '—';
+  const titleEl = document.getElementById('bv-title-year');
+  if (titleEl) titleEl.textContent = sel.value || cur;
+}
+
+function bvSave() {
+  localStorage.setItem('sms_bidyaloy', JSON.stringify(bidyaloyData));
+}
+
+function bvGetYear() {
+  const sel = document.getElementById('bv-year');
+  return sel ? sel.value : String(new Date().getFullYear());
+}
+
+function bvGetRow(year, key) {
+  if (!bidyaloyData[year]) bidyaloyData[year] = {};
+  if (!bidyaloyData[year][key]) bidyaloyData[year][key] = { b:0, g:0, muslim:0, hindu:0, sp_b:0, sp_g:0 };
+  return bidyaloyData[year][key];
+}
+
+// Input helper — num only
+function bvInput(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  // Bengali digit → English digit convert করে parse করো
+  const raw = el.value.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  return parseInt(raw) || 0;
+}
+
+function bvOnInput(rowKey, field) {
+  const year = bvGetYear();
+  const d = bvGetRow(year, rowKey);
+  const b = bvInput(`bv-b-${rowKey}`);
+  const g = bvInput(`bv-g-${rowKey}`);
+  const muslim = bvInput(`bv-m-${rowKey}`);
+  const hindu  = bvInput(`bv-h-${rowKey}`);
+  const sp_b   = bvInput(`bv-sb-${rowKey}`);
+  const sp_g   = bvInput(`bv-sg-${rowKey}`);
+  Object.assign(d, { b, g, muslim, hindu, sp_b, sp_g });
+  // Update auto total cells
+  const totalEl = document.getElementById(`bv-t-${rowKey}`);
+  const spTotalEl = document.getElementById(`bv-st-${rowKey}`);
+  if (totalEl) totalEl.textContent = bn(b + g);
+  if (spTotalEl) spTotalEl.textContent = bn(sp_b + sp_g);
+  bvSave();
+  bvUpdateTotals();
+}
+
+function bvUpdateTotals() {
+  const year = bvGetYear();
+  let totalB=0, totalG=0, totalM=0, totalH=0, totalSpB=0, totalSpG=0;
+  BV_ROWS.forEach(({ key }) => {
+    const d = bvGetRow(year, key);
+    totalB   += d.b;   totalG   += d.g;
+    totalM   += d.muslim; totalH += d.hindu;
+    totalSpB += d.sp_b;   totalSpG += d.sp_g;
+  });
+  const setEl = (id, v) => { const e=document.getElementById(id); if(e) e.textContent=bn(v); };
+  setEl('bv-foot-b', totalB);       setEl('bv-foot-g', totalG);
+  setEl('bv-foot-t', totalB+totalG);setEl('bv-foot-m', totalM);
+  setEl('bv-foot-h', totalH);       setEl('bv-foot-sb', totalSpB);
+  setEl('bv-foot-sg', totalSpG);    setEl('bv-foot-st', totalSpB+totalSpG);
+  // সর্বমোট row
+  setEl('bv-grand-sp-b', totalSpB); setEl('bv-grand-sp-g', totalSpG); setEl('bv-grand-sp-t', totalSpB+totalSpG);
+}
+
+function renderBidyaloy() {
+  const year = bvGetYear();
+  try { bidyaloyData = JSON.parse(localStorage.getItem('sms_bidyaloy') || '{}'); } catch(e) {}
+  const sNameEl = document.getElementById('bv-school-name');
+  if (sNameEl) sNameEl.textContent = schoolName || '—';
+  const titleEl = document.getElementById('bv-title-year');
+  if (titleEl) titleEl.textContent = year;
+
+  const INP_STYLE = `width:58px; padding:6px 5px; border:1.5px solid #bbf7d0; border-radius:7px; font-size:13px; font-weight:700; text-align:center; background:#f0fdf4; color:#166534; outline:none; font-family:var(--font-bn); transition:border-color .15s;`;
+  const INP_NEUTRAL = `width:58px; padding:6px 5px; border:1.5px solid #d1fae5; border-radius:7px; font-size:13px; font-weight:700; text-align:center; background:#f9fffe; color:#166534; outline:none; font-family:var(--font-bn); transition:border-color .15s;`;
+
+  const tbody = document.getElementById('bv-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = BV_ROWS.map(({ key, label, isShishu, isSishu }, i) => {
+    const d = bvGetRow(year, key);
+    const bg = i%2===0 ? '#fff' : '#f9fffe';
+    const labelStyle = (isShishu || isSishu) ? 'font-weight:700; color:#166534; font-size:13px;' : 'font-weight:700; color:var(--text); font-size:13px;';
+    return `<tr style="border-bottom:1px solid #e9f9ef; background:${bg};">
+      <td style="padding:9px 12px; ${labelStyle} border-right:1px solid #e9f9ef;">${label}</td>
+      <td style="padding:6px 8px; text-align:center; border-right:1px solid #e9f9ef;">
+        <input id="bv-b-${key}" type="text" inputmode="numeric" value="${bn(d.b)}" oninput="bvOnInput('${key}','b')"
+          style="${INP_STYLE}" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#bbf7d0'">
+      </td>
+      <td style="padding:6px 8px; text-align:center; border-right:1px solid #e9f9ef;">
+        <input id="bv-g-${key}" type="text" inputmode="numeric" value="${bn(d.g)}" oninput="bvOnInput('${key}','g')"
+          style="${INP_STYLE}" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#bbf7d0'">
+      </td>
+      <td style="padding:9px 10px; text-align:center; font-weight:800; font-size:14px; color:#166534; background:#dcfce7; border-right:1px solid #bbf7d0;" id="bv-t-${key}">${bn(d.b+d.g)}</td>
+      <td style="padding:6px 8px; text-align:center; border-right:1px solid #e9f9ef;">
+        <input id="bv-m-${key}" type="text" inputmode="numeric" value="${bn(d.muslim)}" oninput="bvOnInput('${key}','muslim')"
+          style="${INP_NEUTRAL}" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#d1fae5'">
+      </td>
+      <td style="padding:6px 8px; text-align:center; border-right:2px solid #bbf7d0;">
+        <input id="bv-h-${key}" type="text" inputmode="numeric" value="${bn(d.hindu)}" oninput="bvOnInput('${key}','hindu')"
+          style="${INP_NEUTRAL}" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#d1fae5'">
+      </td>
+      <td style="padding:6px 8px; text-align:center; border-right:1px solid #e9f9ef;">
+        <input id="bv-sb-${key}" type="text" inputmode="numeric" value="${bn(d.sp_b)}" oninput="bvOnInput('${key}','sp_b')"
+          style="width:52px; padding:6px 4px; border:1.5px solid #bbf7d0; border-radius:7px; font-size:13px; font-weight:700; text-align:center; background:#f0fdf4; color:#15803d; outline:none; font-family:var(--font-bn);" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#bbf7d0'">
+      </td>
+      <td style="padding:6px 8px; text-align:center; border-right:1px solid #e9f9ef;">
+        <input id="bv-sg-${key}" type="text" inputmode="numeric" value="${bn(d.sp_g)}" oninput="bvOnInput('${key}','sp_g')"
+          style="width:52px; padding:6px 4px; border:1.5px solid #bbf7d0; border-radius:7px; font-size:13px; font-weight:700; text-align:center; background:#f0fdf4; color:#15803d; outline:none; font-family:var(--font-bn);" onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='#bbf7d0'">
+      </td>
+      <td style="padding:9px 10px; text-align:center; font-weight:800; font-size:14px; color:#15803d; background:#dcfce7;" id="bv-st-${key}">${bn(d.sp_b+d.sp_g)}</td>
+    </tr>`;
+  }).join('');
+
+  // Build footer
+  const tfoot = document.getElementById('bv-tfoot');
+  if (tfoot) {
+    tfoot.innerHTML = `
+      <tr style="background:#f0fdf4; color:#166534; font-weight:800; font-size:14px; border-top:2px solid #bbf7d0;">
+        <td style="padding:12px 12px;">মোট</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-b">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-g">০</td>
+        <td style="padding:12px 8px; text-align:center; background:#dcfce7;" id="bv-foot-t">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-m">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-h">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-sb">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-foot-sg">০</td>
+        <td style="padding:12px 8px; text-align:center; background:#dcfce7;" id="bv-foot-st">০</td>
+      </tr>
+      <tr style="background:#fff; color:#15803d; font-weight:800; font-size:14px; border-top:1px solid #bbf7d0;">
+        <td style="padding:12px 12px;">সর্বমোট</td>
+        <td colspan="5" style="padding:12px 8px; text-align:center; font-size:13px; color:#86efac;">—</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-grand-sp-b">০</td>
+        <td style="padding:12px 8px; text-align:center;" id="bv-grand-sp-g">০</td>
+        <td style="padding:12px 8px; text-align:center; background:#dcfce7;" id="bv-grand-sp-t">০</td>
+      </tr>`;
+  }
+  bvUpdateTotals();
+}
+
+// Load from student list into bidyaloy table
+function bvLoadFromStudents() {
+  const year = bvGetYear();
+  if (!bidyaloyData[year]) bidyaloyData[year] = {};
+  const active = students.filter(s => !s.dropout && !s.left);
+
+  // শিশু ক and শিশু খ — split প্রাক-প্রাথমিক by branch
+  const shishu = active.filter(s => s.cls === '0');
+  const branches = [...new Set(shishu.map(s => s.branch || '').filter(Boolean))].sort();
+  const bA = shishu.filter(s => !s.branch || s.branch === branches[0] || branches.length === 0);
+  const bB = shishu.filter(s => s.branch && s.branch === branches[1]);
+
+  const fill = (key, arr) => {
+    const b = arr.filter(s=>s.gender==='ছেলে').length;
+    const g = arr.filter(s=>s.gender==='মেয়ে').length;
+    const muslim = arr.filter(s=>s.religion==='ইসলাম').length;
+    const hindu  = arr.filter(s=>s.religion==='হিন্দু').length;
+    const sp_b = arr.filter(s=>s.special==='হ্যাঁ'&&s.gender==='ছেলে').length;
+    const sp_g = arr.filter(s=>s.special==='হ্যাঁ'&&s.gender==='মেয়ে').length;
+    bidyaloyData[year][key] = { b, g, muslim, hindu, sp_b, sp_g };
+  };
+
+  fill('sishu', active.filter(s => s.cls === 'sishu'));
+  fill('0', active.filter(s => s.cls === '0'));
+  ['1','2','3','4','5'].forEach(cls => {
+    fill(cls, active.filter(s => s.cls === cls));
+  });
+
+  bvSave();
+  renderBidyaloy();
+  showToast('✅ শিক্ষার্থী তালিকা থেকে বিদ্যালয় তথ্য আনা হয়েছে।', 'success');
+}
+
+function printBidyaloy() {
+  const year = bvGetYear();
+  const sName = schoolName || '—';
+  let rows = '';
+  let totB=0, totG=0, totM=0, totH=0, totSpB=0, totSpG=0;
+
+  BV_ROWS.forEach(({ key, label }) => {
+    const d = bvGetRow(year, key);
+    totB+=d.b; totG+=d.g; totM+=d.muslim; totH+=d.hindu; totSpB+=d.sp_b; totSpG+=d.sp_g;
+    rows += `<tr>
+      <td>${label}</td>
+      <td>${d.b}</td><td>${d.g}</td><td>${d.b+d.g}</td>
+      <td>${d.muslim}</td><td>${d.hindu}</td>
+      <td>${d.sp_b}</td><td>${d.sp_g}</td><td>${d.sp_b+d.sp_g}</td>
+    </tr>`;
+  });
+
+  const win = window.open('', '_blank', 'width=850,height=650');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body{font-family:'Hind Siliguri',sans-serif;padding:28px;color:#111;}
+      h2{text-align:center;color:#c2255c;margin-bottom:2px;font-size:18px;}
+      .sub{text-align:center;color:#555;font-size:13px;margin-bottom:18px;}
+      table{width:100%;border-collapse:collapse;font-size:13px;}
+      th,td{border:1px solid #ccc;padding:8px 10px;text-align:center;}
+      th{background:#c2255c;color:#fff;font-weight:700;}
+      th:first-child,td:first-child{text-align:left;font-weight:700;}
+      .total-row td{background:#9d174d;color:#fff;font-weight:800;}
+      .grand-row td{background:#1a56db;color:#fff;font-weight:800;}
+      tr:nth-child(even) td{background:#fdf2f8;}
+      .total-row td,.grand-row td{background:initial !important;}
+      @media print{body{padding:10px;}}
+    
+/* ═══ BLUE DIGITAL POLISH ═══ */
+.header {
+  background: linear-gradient(135deg, #0f2460 0%, #1a3fc4 55%, #0ea5e9 100%) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-wrap {
+  background: #fff;
+  border-bottom: 2px solid #dbeafe;
+}
+.nav button:hover { color: #1a3fc4; }
+.nav button.active { color: #1a3fc4; border-bottom-color: #1a3fc4; }
+
+thead tr {
+  background: linear-gradient(135deg, #0f2460 0%, #1a3fc4 100%) !important;
+}
+tbody tr:hover td { background: #eff6ff !important; }
+tbody tr:nth-child(even) td { background: #f8fbff !important; }
+tbody tr:nth-child(even):hover td { background: #eff6ff !important; }
+
+.section-divider { color: #1a3fc4; background: #dbeafe; }
+
+.stat-card { border-top: none; }
+
+.badge-1 { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-5 { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* Card title border */
+.card-title { border-bottom-color: #dbeafe; }
+
+/* Scrollbar - browser compatibility */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f0f5ff; }
+::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+
+</style></head><body>
+    <h2>বিদ্যালয় ছাত্র/ছাত্রীদের তথ্য</h2>
+    <div class="sub">${sName} | শিক্ষাবর্ষ: ${year}</div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">শ্রেণি</th>
+          <th colspan="5">ভর্তিকৃত ছাত্র/ছাত্রী</th>
+          <th colspan="3">বিশেষ চাহিদা সম্পন্ন</th>
+        </tr>
+        <tr>
+          <th>বালক</th><th>বালিকা</th><th>মোট</th><th>মুসলিম</th><th>হিন্দু</th>
+          <th>বালক</th><th>বালিকা</th><th>মোট</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td>মোট</td>
+          <td>${totB}</td><td>${totG}</td><td>${totB+totG}</td>
+          <td>${totM}</td><td>${totH}</td>
+          <td>${totSpB}</td><td>${totSpG}</td><td>${totSpB+totSpG}</td>
+        </tr>
+        <tr class="grand-row">
+          <td>সর্বমোট</td>
+          <td colspan="5" style="color:#94a3b8;">—</td>
+          <td>${totSpB}</td><td>${totSpG}</td><td>${totSpB+totSpG}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <script>window.onload=()=>{window.print()}<\/script>
+  </body></html>`);
+  win.document.close();
+}
+
+// ============================================================
+function renderRepeaterList() {
+  const filterCls = document.getElementById('rep-filter-class')?.value || '';
+  const area = document.getElementById('rep-list-area');
+  const summary = document.getElementById('rep-summary');
+  if (!area) return;
+
+  let list = students.filter(s => s.repeater && s.cls !== 'graduated');
+  if (filterCls) list = list.filter(s => String(s.cls) === filterCls);
+  list.sort((a,b) => String(a.cls).localeCompare(String(b.cls)) || Number(a.roll)-Number(b.roll));
+
+  if (summary) {
+    if (list.length) {
+      summary.style.display = 'block';
+      summary.textContent = `🔁 মোট ${bn(list.length)} জন রিপিটার শিক্ষার্থী${filterCls ? ' ('+clsLabel(filterCls)+')' : ''}`;
+    } else {
+      summary.style.display = 'none';
+    }
+  }
+
+  if (!list.length) {
+    area.innerHTML = '<div class="empty-state" style="padding:40px 0;">✅<p>কোনো রিপিটার শিক্ষার্থী নেই</p></div>';
+    return;
+  }
+
+  area.innerHTML = `<div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:500px;">
+      <thead>
+        <tr style="background:linear-gradient(135deg,#dc2626,#ef4444);">
+          <th style="color:#fff;padding:12px 14px;text-align:center;">রোল</th>
+          <th style="color:#fff;padding:12px 14px;text-align:left;">নাম</th>
+          <th style="color:#fff;padding:12px 14px;text-align:center;">শ্রেণি</th>
+          <th style="color:#fff;padding:12px 14px;text-align:center;">শাখা</th>
+          <th style="color:#fff;padding:12px 14px;text-align:center;">লিঙ্গ</th>
+          <th style="color:#fff;padding:12px 14px;text-align:center;">অ্যাকশন</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map((s,i) => `<tr style="background:${i%2===0?'#fff':'#fff5f5'};">
+          <td style="padding:11px 14px;text-align:center;font-weight:800;color:#dc2626;border-bottom:1px solid #fee2e2;">${bn(s.roll)}</td>
+          <td style="padding:11px 14px;font-weight:700;border-bottom:1px solid #fee2e2;text-align:left;">${s.name||'—'}</td>
+          <td style="padding:11px 14px;text-align:center;border-bottom:1px solid #fee2e2;"><span class="badge badge-${s.cls}">${clsLabel(s.cls)}</span></td>
+          <td style="padding:11px 14px;text-align:center;color:#15803d;font-weight:600;border-bottom:1px solid #fee2e2;">${s.branch||'—'}</td>
+          <td style="padding:11px 14px;text-align:center;border-bottom:1px solid #fee2e2;">${s.gender||'—'}</td>
+          <td style="padding:11px 14px;text-align:center;border-bottom:1px solid #fee2e2;">
+            <button class="btn-info-sm" onclick="removeRepeater(${s.id})" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;">✅ রিপিটার বাতিল</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function removeRepeater(id) {
+  if (!confirm('এই শিক্ষার্থীর রিপিটার চিহ্ন বাতিল করবেন?')) return;
+  students = students.map(s => s.id===id ? {...s, repeater:false} : s);
+  save();
+  renderRepeaterList();
+  renderStudents();
+  showToast('✅ রিপিটার চিহ্ন বাতিল হয়েছে!', 'info');
+}
+
+// ঝরে পড়া শিক্ষার্থী SYSTEM
+// ============================================================
+
+function destLabel(d) {
+  if (d === 'সরকারি প্রাথমিক বিদ্যালয়') return '<span style="background:#e8f5e9;color:#1b5e20;border:1px solid #43a047;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">🏛️ সরকারি প্রাথমিক</span>';
+  if (d === 'কিন্ডার গার্ডেন') return '<span style="background:#e3f2fd;color:#0d47a1;border:1px solid #1e88e5;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">🌸 কিন্ডার গার্ডেন</span>';
+  if (d === 'মাদ্রাসা') return '<span style="background:#fff3e0;color:#e65100;border:1px solid #fb8c00;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">🕌 মাদ্রাসা</span>';
+  if (d === 'গ্রামের বাড়ি চলে গেছে') return '<span style="background:#f3e5f5;color:#4a148c;border:1px solid #8e24aa;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">🏡 গ্রামের বাড়ি</span>';
+  if (d === 'পড়াশোনা করে না') return '<span style="background:#fce4ec;color:#880e4f;border:1px solid #e91e63;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">📚 পড়াশোনা করে না</span>';
+  return '<span style="background:#f3f4f6;color:#374151;border:1px solid #d1d5db;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">❓ অজানা</span>';
+}
+
+function renderDropouts() {
+  const rollQ   = (document.getElementById('dropout-search-roll')?.value || '').trim().toLowerCase();
+  const classQ  = document.getElementById('dropout-filter-class')?.value || '';
+  const branchQ = (document.getElementById('dropout-filter-branch')?.value || '').trim().toLowerCase();
+  const chkGovt = document.getElementById('chk-govt-primary')?.checked;
+  const chkKG   = document.getElementById('chk-kindergarten')?.checked;
+  const chkMad  = document.getElementById('chk-madrasha')?.checked;
+  const chkMov  = document.getElementById('chk-moved-village')?.checked;
+  const chkNS   = document.getElementById('chk-not-studying')?.checked;
+
+  const allowedDest = [];
+  if (chkGovt) allowedDest.push('সরকারি প্রাথমিক বিদ্যালয়');
+  if (chkKG)   allowedDest.push('কিন্ডার গার্ডেন');
+  if (chkMad)  allowedDest.push('মাদ্রাসা');
+  if (chkMov)  allowedDest.push('গ্রামের বাড়ি চলে গেছে');
+  if (chkNS)   allowedDest.push('পড়াশোনা করে না');
+
+  let list = students.filter(s => s.dropout === true);
+
+  // Destination filter
+  list = list.filter(s => {
+    const dest = s.dropoutDest || '';
+    if (!dest) return true; // অজানা — সবসময় দেখাবে
+    return allowedDest.includes(dest);
+  });
+
+  if (rollQ)  list = list.filter(s => String(s.roll).toLowerCase().includes(rollQ));
+  if (classQ) list = list.filter(s => String(s.cls) === classQ);
+  if (branchQ) list = list.filter(s => (s.branch||'').toLowerCase().includes(branchQ));
+
+  list.sort((a,b) => {
+    if (String(a.cls) !== String(b.cls)) return Number(a.cls||0) - Number(b.cls||0);
+    return Number(a.roll||0) - Number(b.roll||0);
+  });
+
+  const tbody = document.getElementById('dropout-list');
+  if (!tbody) return;
+
+  const countEl = document.getElementById('dropout-count');
+  if (countEl) countEl.textContent = bn(students.filter(s=>s.dropout===true).length);
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state" style="padding:32px 0;">🚶<p>কোনো ঝরে পড়া শিক্ষার্থী পাওয়া যায়নি</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(s => {
+    const hv = s.homeVisit;
+    const hvLabel = hv === 'হ্যাঁ'
+      ? '<span style="background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">✅ হ্যাঁ</span>'
+      : hv === 'না'
+      ? '<span style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">❌ না</span>'
+      : '<span style="color:#9ca3af;font-size:12px;">—</span>';
+    return `<tr>
+    <td><b>${bn(s.roll)}</b></td>
+    <td>${s.name}</td>
+    <td><span class="badge badge-${s.cls||0}">${clsLabel(s.cls)}</span></td>
+    <td>${s.branch||'—'}</td>
+    <td>${s.gender||'—'}</td>
+    <td style="font-size:12px; color:var(--text-muted);">${s.dropoutDate||'—'}</td>
+    <td>${destLabel(s.dropoutDest)}</td>
+    <td style="text-align:center;">${hvLabel}</td>
+    <td style="white-space:nowrap;">
+      <button class="btn-secondary" onclick="undoDropout(${s.id})" style="border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-bn);background:#fff;color:var(--text);">↩️ পুনর্বহাল</button>
+      <button class="btn-danger-sm" onclick="deleteStudent(${s.id})" style="margin-left:4px;">🗑️ মুছুন</button>
+    </td>
+  </tr>`;
+  }).join('');
+}
+
+function openMarkDropoutModal() {
+  try {
+    const dmClass = document.getElementById('dm-class');
+    const dmStudent = document.getElementById('dm-student');
+    const dmDate = document.getElementById('dm-date');
+    const dmHomeVisit = document.getElementById('dm-home-visit');
+    const dmBranch = document.getElementById('dm-info-branch');
+    const dmFather = document.getElementById('dm-info-father');
+    const dmMother = document.getElementById('dm-info-mother');
+    const dmMsg = document.getElementById('dropout-modal-msg');
+
+    if (dmClass) dmClass.value = '';
+    if (dmStudent) dmStudent.innerHTML = '<option value="">— আগে শ্রেণি বেছে নিন —</option>';
+    if (dmDate) dmDate.value = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('input[name="dm-dest"]').forEach(r => r.checked = false);
+    if (dmHomeVisit) dmHomeVisit.value = '';
+    if (dmBranch) dmBranch.value = '';
+    if (dmFather) dmFather.value = '';
+    if (dmMother) dmMother.value = '';
+    if (dmMsg) dmMsg.innerHTML = '';
+  } catch(e) { console.error('Modal init error:', e); }
+  document.getElementById('dropout-modal').classList.add('open');
+}
+
+function closeDropoutModal() {
+  document.getElementById('dropout-modal').classList.remove('open');
+}
+
+function loadDropoutStudentList() {
+  const cls    = document.getElementById('dm-class').value;
+  const branch = '';
+  const sel    = document.getElementById('dm-student');
+  sel.innerHTML = '<option value="">— শিক্ষার্থী বেছে নিন —</option>';
+  if (!cls) return;
+  let list = students.filter(s => s.cls === cls && !s.dropout);
+  if (branch) list = list.filter(s => (s.branch||'').toLowerCase().includes(branch));
+  list.sort((a,b)=>Number(a.roll)-Number(b.roll));
+  list.forEach(s => {
+    const parents = [s.father, s.mother].filter(Boolean).join(' / ');
+    sel.innerHTML += `<option value="${s.id}">রোল ${bn(s.roll)} — ${s.name}</option>`;
+  });
+  if (!list.length) sel.innerHTML = '<option value="">এই ক্লাসে কোনো শিক্ষার্থী নেই</option>';
+  fillStudentInfo(); // clear info boxes when list reloads
+}
+
+function fillStudentInfo() {
+  const sid = document.getElementById('dm-student').value;
+  const s   = students.find(s => s.id === Number(sid));
+  document.getElementById('dm-info-branch').value = s?.branch || '';
+  document.getElementById('dm-info-father').value = s?.father || '';
+  document.getElementById('dm-info-mother').value = s?.mother || '';
+}
+
+function saveDropout() {
+  const sid    = document.getElementById('dm-student').value;
+  const dest   = document.querySelector('input[name="dm-dest"]:checked')?.value || '';
+  const date   = document.getElementById('dm-date').value;
+  const homeVisit = document.getElementById('dm-home-visit').value;
+  const msgEl  = document.getElementById('dropout-modal-msg');
+  if (!sid) { msgEl.className='msg error'; msgEl.textContent='❌ শিক্ষার্থী বেছে নিন।'; return; }
+  const idx = students.findIndex(s => s.id === Number(sid));
+  if (idx === -1) return;
+  students[idx].dropout     = true;
+  students[idx].dropoutDest = dest;
+  students[idx].dropoutDate = date;
+  students[idx].homeVisit   = homeVisit;
+  save();
+  closeDropoutModal();
+  renderDropouts();
+  showToast('🚶 শিক্ষার্থীকে ঝরে পড়া হিসেবে চিহ্নিত করা হয়েছে।', 'info');
+}
+
+function undoDropout(id) {
+  if (!confirm('এই শিক্ষার্থীকে সক্রিয় তালিকায় ফিরিয়ে আনবেন?')) return;
+  const idx = students.findIndex(s => s.id === id);
+  if (idx === -1) return;
+  delete students[idx].dropout;
+  delete students[idx].dropoutDest;
+  delete students[idx].dropoutDate;
+  delete students[idx].homeVisit;
+  save();
+  renderDropouts();
+  updateDashboard();
+  showToast('✅ শিক্ষার্থী পুনর্বহাল করা হয়েছে!', 'success');
+}
+
+// ============================================================
+
+
+</script>
+
+
+
+<div id="toast-container"></div>
+</body>
+</html>
